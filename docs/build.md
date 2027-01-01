@@ -1,12 +1,12 @@
-# Build and install from source
+# Install AudOBD Touch with Flasher
 
-[Start here](../README.md) · [1 Parts](parts.md) → **2 Build** → [3 Assembly](assembly.md) → [4 Connect](connect.md)
+[Start here](../README.md) · [1 Parts](parts.md) → **2 Install** → [3 Assembly](assembly.md) → [4 Connect](connect.md)
 
-## Use AudOBD Flasher on a Mac
+## [Download AudOBD Flasher for Mac](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-mac-2027-01-01/AudOBD-Touch-Mac.zip)
 
 Use macOS 14 or later on Intel or Apple silicon. You need internet for the first run, a USB data cable and a **spare 4 MB ELEGOO E32R28T**. Leave the display unplugged. Flasher installs its own tools.
 
-1. Get the [Mac ZIP from the setup guide](https://audobd.pages.dev/setup#install). Unzip it in Finder. Keep the folder together and double-click **AudOBD-Flasher.command**. Terminal opens to show progress.
+1. Unzip **AudOBD-Touch-Mac.zip** in Finder. Keep the folder together and double-click **AudOBD-Flasher.command**. Terminal opens to show progress.
 2. Wait for **Build complete**. First launch downloads about 550 MB and can take several minutes. Flasher installs Python, Arduino CLI and the ESP32 tools for your account, checks the project and compiles the display software. Choose **Cancel** at the prompt to stop here.
 3. Read [recovery](recovery.md). A USB install replaces the program, bootloader and partition metadata **without a backup**. Hardware installation and recovery still need testing. Keep boards with valuable software or unknown security settings disconnected.
 4. Check the board marking, close serial tools and disconnect other USB serial adapters. When asked, plug in your spare E32R28T and choose **Find display**. Flasher looks for one new CH340 port. That identifies the USB adapter only. Cancel if you are unsure which display is connected.
@@ -32,7 +32,7 @@ If a download stops, reopen Flasher. It reuses completed packages. If macOS bloc
 
 ## Manual setup for developers
 
-Use these steps only if you prefer your own tools. Steps 1–3 work without a display. To explore without compiling firmware, [try the Mac demo](suite.md).
+Use these steps only if you prefer your own tools. Steps 1–3 work without a display. To explore the sample drives without a display, [try AudOBD Suite](suite.md).
 
 ### 1. Get a clean working copy
 

@@ -1,6 +1,6 @@
 # Bench power and assembly
 
-[Start here](../README.md) · [1 Parts](parts.md) → [2 Build](build.md) → **3 Assembly** → [4 Connect](connect.md)
+[Start here](../README.md) · [1 Parts](parts.md) → [2 Install](build.md) → **3 Assembly** → [4 Connect](connect.md)
 
 Put the board on a dry, nonconductive surface. Keep the adapter out of the car during the first display check.
 
@@ -16,8 +16,8 @@ The adapter and display have independent power. No physical wire runs between th
 
 ## Prove the screen works before mounting
 
-1. Check the board marking against [the parts guide](parts.md). Inspect the USB socket, display ribbon and glass for damage. Connect the board to the computer using the data lead.
-2. Complete the [source install](build.md) on a spare board. On restart expect a landscape dashboard or the connection screen. A factory graphics demo means the new software has yet to boot.
+1. Check the board marking against [the parts guide](parts.md). Inspect the USB socket, display ribbon and glass for damage. Leave the display unplugged until Flasher asks you to connect it.
+2. [Install with AudOBD Flasher](build.md) on a spare board. On restart expect a landscape dashboard or the connection screen. A factory graphics demo means the new software has yet to boot.
 3. Tap to restore the controls if they are hidden. From **More → Settings → Simulation**, turn **Simulation** on. Confirm the banner appears, RPM changes and you can open **Temps**, then return to **Drive**. Use the supplied stylus or a gentle deliberate press. This is a resistive screen.
 4. Turn simulation off. Restart the display. Without a car, expect a waiting state or blank readings. Simulated values are for display checks only. They must never count as live evidence.
 5. If the screen stays dark or taps miss their targets, [diagnose the display](troubleshooting.md) while it is still accessible.

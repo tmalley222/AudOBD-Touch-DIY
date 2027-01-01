@@ -32,7 +32,7 @@ def check_public_path(name: str):
             not {".", "..", ".git"}.intersection(name.lower().split("/")),
             "Unexpected release path")
     special = {
-        ".gitattributes", ".gitignore", "LICENSE", "release.toml",
+        ".gitattributes", ".gitignore", "LICENSE", "release.toml", "tools/flash_windows.cmd",
         ".github/ISSUE_TEMPLATE/config.yml", "suite/Cargo.lock",
         "signals/catalogue.json", "signals/settings.json",
         "firmware/audobd/partitions_touch.csv", "third-party/Sofia-Sans-OFL.txt",
@@ -128,7 +128,7 @@ def check_sources():
     for name in ("app", "ios", "tests/swift", "docs/iphone.md"):
         require(not (ROOT / name).exists(), f"Keep {name} outside the release checkout")
     for script in ("gen", "settings_contract", "release_stamp"):
-        subprocess.run([sys.executable, f"tools/{script}.py", "--check"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-X", "utf8", "-B", f"tools/{script}.py", "--check"], cwd=ROOT, check=True)
     catalogue = json.loads((ROOT / "signals/catalogue.json").read_text())
     header = (SKETCH / "signals.inc").read_text()
     require(f'#define CATALOGUE_HASH {catalogue["catalogue_hash"]}u' in header, "Catalogue mismatch")
@@ -248,7 +248,7 @@ def check_index():
     return snapshot
 
 
-def package_source(snapshot, destination, *, mac=False):
+def package_source(snapshot, destination, *, mac=False, windows=False):
     """Check an exact copy without Git, then write only the reviewed source bytes."""
     require(destination.suffix == ".zip" and not destination.exists(), "Choose a new .zip file")
     require(not destination.resolve().is_relative_to(ROOT), "Keep the ZIP outside the checkout")
@@ -261,6 +261,12 @@ def package_source(snapshot, destination, *, mac=False):
             path.write_bytes(data)
             path.chmod(mode & 0o777)
         subprocess.run([sys.executable, "-B", "tools/check.py"], cwd=root, check=True)
+    require(not (mac and windows), "Choose a single launcher")
+    if windows:
+        # Explorer launches the same reviewed script with native line endings.
+        mode, script = snapshot["tools/flash_windows.cmd"]
+        require(b"\r" not in script and script.isascii(), "Expected ASCII Windows launcher with LF in Git")
+        snapshot = {**snapshot, "AudOBD-Flasher.cmd": (mode, script.replace(b"\n", b"\r\n"))}
     if mac:
         # Finder launches .command files. Only duplicate the reviewed executable
         # script after checking the entire source tree. No prebuilt firmware.
@@ -289,14 +295,15 @@ if __name__ == "__main__":
     parser.add_argument("--index", action="store_true", help="Also check every indexed Git blob")
     archives = parser.add_mutually_exclusive_group()
     archives.add_argument("--mac-zip", type=Path, help="Package checked source with a Finder launcher")
+    archives.add_argument("--windows-zip", type=Path, help="Package checked source with a Windows launcher")
     archives.add_argument("--source-zip", type=Path, help="Check and package only indexed source files")
     args = parser.parse_args()
     if args.history:
         check_history()
     check_sources()
     check_docs()
-    output = args.source_zip or args.mac_zip
+    output = args.source_zip or args.mac_zip or args.windows_zip
     if args.index or output:
         snapshot = check_index()
         if output:
-            package_source(snapshot, output, mac=bool(args.mac_zip))
+            package_source(snapshot, output, mac=bool(args.mac_zip), windows=bool(args.windows_zip))

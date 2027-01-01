@@ -13,7 +13,7 @@
 | 1 | USB-C **data** lead with a plug that fits your computer | The board may include it. A charge-only lead can light the screen without connecting to a computer. |
 | 1 | Regulated 5 V USB power source for the display | Check the vehicle USB outlet or use a suitable plug-in automotive USB supply. The CX gets its own power at the diagnostic socket. |
 | 1 | Insulating case, fasteners suitable for that case, cable restraint and a stable mounting solution for in-car use | A nonconductive work surface is enough for bench checks. Check clearance with the cable connected before choosing a mount. |
-| 1 | Mac with a USB port and macOS 14 or later | [AudOBD Flasher](build.md) downloads about 550 MB of tools on its first run. |
+| 1 | Windows 11 x64 PC or Mac running macOS 14 or later, with a USB port | [AudOBD Flasher](build.md) downloads about 600 MB of tools on its first run. |
 
 Match the board against [ELEGOO’s module guide](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/esp32-dispaly-introduction) and the [E32R28T specification](https://www.lcdwiki.com/res/E32R28T/E32R28T_E32N28T_Specification_V1.0.pdf). A bare TFT shield needs a separate controller. The E32N28T lacks the specified touch interface. Similar-looking boards can have different backlight and touch wiring.
 

@@ -5,12 +5,12 @@ import subprocess
 import tempfile
 import tomllib
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from tools import flasher
 from tools.check import check_public_path
 
-PORT = "/dev/cu.usbserial-123"
+PORT = "COM27" if flasher.WINDOWS else "/dev/cu.usbserial-123"
 BRIDGE = {"vid": "0x1A86", "pid": "0x7523", "serialNumber": "test"}
 
 
@@ -29,8 +29,9 @@ class Toolchain(unittest.TestCase):
         check_public_path("tools/flash_mac.sh")
         with self.assertRaises(SystemExit):
             check_public_path("Unexpected.command")
-        subprocess.run(["/bin/bash", "-n", flasher.ROOT / "tools/flash_mac.sh"], check=True)
-        for path, pins in tomllib.loads(flasher.PINS.read_text()).items():
+        if not flasher.WINDOWS:
+            subprocess.run(["/bin/bash", "-n", flasher.ROOT / "tools/flash_mac.sh"], check=True)
+        for path, pins in tomllib.loads((flasher.ROOT / "tools/flasher.toml").read_text()).items():
             self.assertFalse(Path(path).is_absolute() or ".." in Path(path).parts)
             self.assertIn(set(pins), ({"x86_64", "arm64"}, {"both"}))
             for url, digest in pins.values():
@@ -44,14 +45,14 @@ class Toolchain(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder, patch.object(subprocess, "run", side_effect=corrupt) as run:
             with self.assertRaisesRegex(SystemExit, "verification"):
-                flasher.prepare(Path(folder), "arm64")
+                flasher.prepare(Path(folder), "win64" if flasher.WINDOWS else "arm64")
             self.assertEqual(run.call_count, 1)
             self.assertFalse(list(Path(folder).rglob(".verified")))
 
     def test_reuse_and_repair_cache(self):
         def mock_unpack(cmd, **kwargs):
             unpacked = Path(cmd[cmd.index("-C") + 1])
-            (unpacked / "arduino-cli").touch()
+            (unpacked / ("arduino-cli" + flasher.EXE)).touch()
 
         with tempfile.TemporaryDirectory() as folder, patch.object(flasher, "PINS") as pins, \
              patch.object(flasher, "download") as fetch, patch.object(subprocess, "run", side_effect=mock_unpack):
@@ -96,7 +97,7 @@ class Setup(unittest.TestCase):
 
     def test_reject_unknown_duplicate_or_unstable_usb(self):
         for invalid in [{}, {"error": "bad", **EMPTY}, report((PORT, {})),
-                        report((PORT, BRIDGE), (PORT, BRIDGE)), report(("COM1", BRIDGE)),
+                        report((PORT, BRIDGE), (PORT, BRIDGE)), report(("COM0", BRIDGE)),
                         report((PORT, BRIDGE), (PORT + "1", BRIDGE)), report((PORT, {"vid": "wrong"}))]:
             self.setUp()
             self.scans = iter([EMPTY, invalid])
@@ -120,6 +121,91 @@ class Setup(unittest.TestCase):
         self.assertEqual(self.uploads, [["mock", "upload", "--fqbn", "esp32:esp32:esp32:PartitionScheme=custom",
                                         "--port", PORT, "--input-dir", flasher.ROOT / "build/touch",
                                         "firmware/audobd"]])
+
+    @patch.object(flasher, "WINDOWS", True)
+    def test_windows_port_and_confirmation(self):
+        device = report(("com27", BRIDGE))
+        self.scans = iter([EMPTY, device, device])
+        self.responses = iter([True, False])
+        self.execute()
+        self.assertFalse(self.uploads)
+        self.setUp()
+        self.scans = iter([EMPTY, device, device])
+        self.execute()
+        self.assertEqual(len(self.uploads), 1)
+        self.assertEqual(self.uploads[0][self.uploads[0].index("--port") + 1], "COM27")
+
+    @patch.object(flasher, "WINDOWS", True)
+    def test_windows_refuses_malformed_duplicate_or_swapped_ports(self):
+        for name in ["COM", "COM0", "COM01", "COM2:", "COM12 /", "COM7&echo", "/dev/cu.usb"]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                flasher.find_display({}, flasher.serial_ports(report((name, BRIDGE))))
+        with self.assertRaises(ValueError):
+            flasher.serial_ports(report(("COM11", BRIDGE), ("com11", BRIDGE)))
+        self.scans = iter([EMPTY, report(("COM12", BRIDGE)), report(("COM11", BRIDGE))])
+        with self.assertRaisesRegex(ValueError, "changed"):
+            self.execute()
+        self.assertFalse(self.uploads)
+
+
+class WindowsDownloads(unittest.TestCase):
+    @patch.object(flasher, "WINDOWS", True)
+    def test_install_prompt_defaults_to_no_and_rejects_dialog_errors(self):
+        user32 = Mock()
+        user32.MessageBoxW.side_effect = [0, 7, 6]
+        with patch("ctypes.WinDLL", return_value=user32, create=True):
+            for expected in (False, False, True):
+                self.assertIs(flasher.confirm("Check the display.", "Install"), expected)
+        _, message, _, flags = user32.MessageBoxW.call_args.args
+        self.assertIn("Install?", message)
+        self.assertEqual(flags & 0x10F, 0x104)
+
+    def test_build_only_never_enters_the_usb_flow(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)
+            build = Mock(returncode=0)
+            build.poll.return_value = 0
+            with patch.object(flasher, "WINDOWS", True), patch("sys.argv", ["flasher", "--build-only"]), \
+                    patch.dict("os.environ", {"LOCALAPPDATA": str(cache)}), \
+                    patch.object(flasher, "lock_session"), patch.object(flasher, "guide") as usb, \
+                    patch.object(flasher, "prepare", return_value=["cli", cache / "config"]), \
+                    patch.object(flasher, "check_windows_build") as checked, \
+                    patch.object(subprocess, "run"), patch.object(subprocess, "Popen") as proc, \
+                    patch("sys.stdin.isatty", return_value=True):
+                proc.return_value.__enter__.return_value = build
+                flasher.run()
+            checked.assert_called_once()
+            usb.assert_not_called()
+            self.assertIn("compile", proc.call_args.args[0])
+
+    def test_reviewed_script_and_pins(self):
+        check_public_path("tools/flash_windows.cmd")
+        for name in ("run.cmd", "tools/extra.cmd", "tools/driver.ps1", "tools/setup.exe"):
+            with self.assertRaises(SystemExit):
+                check_public_path(name)
+        script = (flasher.ROOT / "tools/flash_windows.cmd").read_text()
+        self.assertRegex(script, r'set "sha=[a-f0-9]{64}"')
+        self.assertLess(script.index("Get-FileHash"), script.index("tar.exe"))
+        self.assertNotIn("ExecutionPolicy", script)
+        win = tomllib.loads((flasher.ROOT / "tools/flasher_windows.toml").read_text())
+        mac = tomllib.loads((flasher.ROOT / "tools/flasher.toml").read_text())
+        self.assertEqual(set(win), set(mac))
+        for path, pins in win.items():
+            self.assertEqual(set(pins), {"win64"})
+            url, digest = pins["win64"]
+            self.assertTrue(url.startswith(("https://github.com/arduino/", "https://github.com/espressif/",
+                                            "https://downloads.arduino.cc/")))
+            self.assertRegex(digest, "^[0-9a-f]{64}$")
+            if "both" in mac[path]:
+                self.assertEqual(pins["win64"], mac[path]["both"])
+
+    def test_windows_build_has_no_upload(self):
+        cmd = flasher.windows_build(["arduino-cli.exe"], "2")
+        self.assertIn("compile", cmd)
+        self.assertIn(flasher.FQBN, cmd)
+        self.assertNotIn("upload", cmd)
+        self.assertNotIn("--port", cmd)
+        self.assertTrue(any("partitions_touch.csv" in str(arg) for arg in cmd))
 
 
 if __name__ == "__main__":

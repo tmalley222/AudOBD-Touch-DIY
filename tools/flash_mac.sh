@@ -13,7 +13,7 @@ esac
   echo 'Extract the entire AudOBD Touch ZIP, then open the flasher in that folder.' >&2
   exit 2
 }
-echo 'AudOBD Touch  •  DIY Flasher for Mac'
+echo 'AudOBD Flasher for Mac'
 echo 'Leave the display unplugged. Preparing the build tools for this account…'
 case "$(uname -m)" in
   arm64) arch=aarch64; sha=608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255 ;;

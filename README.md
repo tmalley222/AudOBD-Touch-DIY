@@ -2,9 +2,14 @@
 
 Live boost, RPM and temperatures on a 2.8-inch touchscreen for the **supercharged 2016 Audi A6 3.0T**. Arrange the gauges on screen, then use **Rewind** while parked to compare two moments from the last 15 seconds.
 
-## [↓ Download AudOBD Flasher for Mac](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-mac-2027-01-01/AudOBD-Touch-Mac.zip)
+## Download AudOBD Flasher
 
-macOS 14 or later · [Installation guide](docs/build.md) · [Parts and cost](docs/parts.md) · [Pair your OBDLink CX](docs/connect.md)
+| Download | Open after extracting the ZIP |
+| --- | --- |
+| **[↓ Windows 11 · x64](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Windows-x64.zip)** | `AudOBD-Flasher.cmd` |
+| **[↓ macOS 14+ · Intel or Apple silicon](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Mac.zip)** | `AudOBD-Flasher.command` |
+
+[Installation guide](docs/build.md) · [Verify your download](docs/release.md) · [Parts and cost](docs/parts.md) · [Pair your OBDLink CX](docs/connect.md)
 
 | Live gauges | Layout editor | 15-second Rewind |
 | :---: | :---: | :---: |
@@ -14,16 +19,16 @@ macOS 14 or later · [Installation guide](docs/build.md) · [Parts and cost](doc
 
 ## Install with AudOBD Flasher
 
-You'll need a spare **ELEGOO E32R28T** display with 4 MB of flash, a USB-C **data** cable and an internet connection. Flasher sets up the tools and builds the firmware on your Mac.
+You'll need a spare **ELEGOO E32R28T** with 4 MB of flash, a USB-C **data** cable and an internet connection for the first build.
 
-1. **Leave the display unplugged.** Unzip `AudOBD-Touch-Mac.zip` in Finder. Open the extracted folder and double-click **AudOBD-Flasher.command**.
-2. Wait for **Build complete** in Terminal. The first run downloads about 550 MB of tools. You can choose **Cancel** here to stop without changing a display.
-3. **Connect the display when prompted.** Choose **Find display**. Check the board marking, port and firmware version.
-4. Choose **Install** only if you can replace the software on that board. **Flasher makes no backup.** Keep the cable connected and your Mac awake until you see **Upload complete**.
+1. **Leave the display unplugged.** On Windows, right-click the ZIP and choose **Extract All**. On Mac, unzip it in Finder. Open the extracted folder and double-click the launcher listed above.
+2. **Wait for Build complete.** Flasher downloads its tools and builds the firmware locally. To stop here, choose **No** on Windows or **Cancel** on Mac.
+3. **Connect the display when prompted.** Close other serial tools. Confirm **Find display** and check the board marking, port and firmware version.
+4. **Flasher makes no backup.** If you’re ready to replace the software on that board, choose **Yes** at the installation prompt on Windows or **Install** on Mac. Keep USB connected and your computer awake until **Upload complete**.
 
 After restart, [check the touchscreen](docs/assembly.md) before mounting it. If the install stops, follow the [USB recovery guide](docs/recovery.md).
 
-Already cloned the repo? Run `bash tools/flash_mac.sh` from the project folder to open the same installer.
+[Already cloned the repo or want to build without USB?](docs/build.md#build-without-a-display)
 
 ## Connect to your A6
 

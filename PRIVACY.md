@@ -10,7 +10,7 @@ Use the [synthetic demo](docs/suite.md) for examples and bug reports. No real dr
 
 Recordings imported from other devices can contain timestamps, vehicle identifiers and GPS routes. Review files, backups and synced copies before sharing anything.
 
-AudOBD Flasher downloads build tools from GitHub and Arduino over HTTPS. It builds locally and checks the available serial ports on your Mac during guided setup. It does not send the port list or firmware to a server. Keep the Terminal output private. The [setup guide](docs/build.md) explains how to remove the cached downloads.
+AudOBD Flasher downloads build tools from GitHub and Arduino over HTTPS. It builds locally and checks the available serial ports on your computer during guided setup. It does not send the port list or firmware to a server. Keep command output and local build files private. Both can contain your account name or file paths. The [setup guide](docs/build.md) explains how to remove the cached downloads.
 
 ## Before sharing a report
 

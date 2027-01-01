@@ -9,7 +9,7 @@
 1. Park and disconnect the display from the vehicle. Write down the current version under **More → Settings → Tools → About**. Note your layout and units. Avoid photographing device addresses.
 2. Make a private note of the settings and layouts you want to restore.
 3. Keep the last known-working checkout and matching build files outside Git. Verify the target is a spare 4 MB E32R28T and that replacing its contents is acceptable. Stop if the existing software is valuable or unknown.
-4. Extract the ZIP for your computer into its own folder. Launch [AudOBD Flasher](build.md) and wait for **Build complete**. Stop if the partition table, target, size or source check fails.
+4. Open [AudOBD Flasher](build.md), choose **Start setup** and wait for **Build complete**. Stop if the partition table, target, size or source check fails.
 
 ## USB update
 

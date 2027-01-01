@@ -6,7 +6,7 @@ export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 cd "$(dirname "$0")"
 if [[ "$(basename "$0")" == flash_mac.sh ]]; then cd ..; fi
 case "${1:-}" in
-  ''|--build-only) ;;
+  ''|--build-only|--mac-app) ;;
   *) echo 'Usage: AudOBD-Flasher.command [--build-only]' >&2; exit 2 ;;
 esac
 [[ $# -le 1 && -f tools/flasher.py && -f firmware/audobd/audobd.ino ]] || {

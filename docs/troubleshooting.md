@@ -6,8 +6,8 @@ Work while parked. The USB cable powers the display. Bluetooth links the display
 
 | Symptom | Check first | Then try |
 | --- | --- | --- |
-| Flasher download or verification stopped | Check internet access and available disk space. Open the launcher again. | For a damaged cache, close Flasher and follow the [cache instructions](build.md#what-gets-installed). Retry with a fresh download. Stop on repeated checksum failures. |
-| Flasher starts but cannot build | Keep all files in the same extracted folder. Check the first error in the command window. | Try a fresh copy in Downloads. Keep your Arduino settings unchanged. |
+| Flasher download or verification stopped | Check internet access and available disk space. Open Flasher again. | For a damaged cache, close Flasher and follow the [cache instructions](build.md#what-gets-installed). Retry with a fresh download. Stop on repeated checksum failures. |
+| Flasher starts but cannot build | Check available disk space and whether another copy is running. | Close Flasher, reopen it and choose **Start setup**. Keep your Arduino settings unchanged. |
 | Windows shows no new COM port | With the display connected, check **Device Manager → Ports (COM & LPT)** for a CH340. | If the driver is missing, check **Windows Update → Advanced options → Optional updates**. Flasher does not install drivers. Avoid unofficial driver downloads. |
 | Blank display | Is the board marked **ELEGOO E32R28T**? | Use a known USB supply and data lead. Remove the case on the bench and inspect the connector. Recheck the Touch build and partition table. |
 | Display lights but the computer sees no port | Unplug other USB serial devices. Connect the display only at **Find display**. | Change the cable, bypass hubs, close serial tools. Identify the board's USB bridge before installing any manufacturer driver. |

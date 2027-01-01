@@ -1,12 +1,15 @@
 """Prepare a private toolchain, build AudOBD Touch, optionally install it."""
 import argparse
 import csv
+import errno
 import hashlib
 import json
 import os
 from pathlib import Path
 import platform
 import re
+import secrets
+import signal
 import subprocess
 import sys
 import tempfile
@@ -20,6 +23,50 @@ SYSTEM = Path(os.environ["SystemRoot"]) / "System32" if WINDOWS else Path("/usr/
 EXE = ".exe" if WINDOWS else ""
 FQBN = "esp32:esp32:esp32:PartitionScheme=custom"
 BRIDGE = ("0x1a86", "0x7523")
+
+
+class AppChannel:
+    """Private pipes between the desktop window and this one setup session."""
+    def __init__(self, reader, writer):
+        self.reader, self.writer = reader, writer
+        self.stage = None
+
+    def send(self, stage, **fields):
+        self.stage = stage
+        print(json.dumps(dict(stage=stage, **fields)), file=self.writer, flush=True)
+
+    def ask(self, stage, **fields):
+        # A double click or buffered reply to Find cannot authorize Install.
+        token = secrets.token_hex(16)
+        self.send(stage, token=token, **fields)
+        return self.reader.readline(80) == f"{stage} {token}\n"
+
+
+window = None
+
+
+def status(stage, **fields):
+    if window is not None:
+        window.send(stage, **fields)
+
+
+def failure(error):
+    """Keep paths, serial numbers and compiler output out of customer messages."""
+    if window is None:
+        return
+    if isinstance(error, OSError) and error.errno == errno.ENOSPC:
+        status("error", label="Your computer is out of space. Free up space and try again.")
+    elif window.stage == "check":
+        status("error", label="The project check failed. Get a fresh copy of AudOBD Flasher.")
+    elif window.stage == "package" and "verification" in str(error):
+        status("error", label="A download failed verification. Flasher discarded it. Check your connection and retry.")
+    elif window.stage in {"connect", "retry", "unplug", "scan"}:
+        status("error", label="Couldn’t identify a single CH340 adapter. Unplug all USB serial devices, then start over with just the E32R28T.")
+
+
+def cancelled(signum, frame):
+    # Let TemporaryDirectory clean up an interrupted download.
+    raise KeyboardInterrupt
 
 
 def download(url, expected, archive):
@@ -39,7 +86,8 @@ def prepare(cache, arch):
     # Keep the path short even with the default Windows path length limit.
     tag = hashlib.sha256(manifest).hexdigest()
     tools = cache / (tag[:12] if WINDOWS else arch + "-" + tag[:16])
-    for name, pins in tomllib.loads(manifest.decode()).items():
+    packages = tomllib.loads(manifest.decode())
+    for index, (name, pins) in enumerate(packages.items(), 1):
         url, digest = pins.get("both") or pins[arch]
         target = tools / name
         label = "Arduino CLI" if name == "bin" else target.parent.name
@@ -50,6 +98,7 @@ def prepare(cache, arch):
         if (target / ".verified").is_file() and (target / required).is_file():
             continue
         print(f"Downloading {label}…", flush=True)
+        status("package", label=label, index=index, count=len(packages))
         target.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=tools) as temp:
             archive = Path(temp) / "package"
@@ -96,7 +145,9 @@ end run
 """
 
 
-def confirm(message, action):
+def confirm(message, action, stage, **fields):
+    if window is not None:
+        return window.ask(stage, **fields)
     if WINDOWS:
         # Native Yes/No prompt, default No. No command text comes from the port.
         import ctypes
@@ -162,34 +213,37 @@ def guide(cli, env):
     hashes = image_hashes(cli[-1])
     before = scan()
     while any(info[:2] == BRIDGE for info in before.values()):
-        if not confirm("Unplug the display and any other CH340 adapters first.", "Scan again"):
+        if not confirm("Unplug the display and any other CH340 adapters first.", "Scan again", "unplug"):
             return
         before = scan()
     print("Choose No to stop without installing." if WINDOWS else
           "Follow the Mac prompts. Cancel leaves the display unchanged.", flush=True)
     if not confirm("Your build is ready. Check for ELEGOO E32R28T on a spare board. Connect it "
-                   "directly to this computer with a USB data cable. Close other serial tools.", "Find display"):
+                   "directly to this computer with a USB data cable. Close other serial tools.", "Find display", "connect"):
         return
     after = scan()
     while after == before:
-        if not confirm("No new display found. Try a different USB data cable or port.", "Try again"):
+        if not confirm("No new display found. Try a different USB data cable or port.", "Try again", "retry"):
             return
         after = scan()
     port = find_display(before, after)
     if not confirm(f"Install AudOBD Touch {version} on {port}?\n\nConfirm this is your spare 4 MB "
                    "ELEGOO E32R28T. A USB adapter alone cannot identify the screen.\n\n"
                    "This replaces the existing software without a backup. Installation and recovery "
-                   "are experimental. Keep USB connected until the upload finishes.", "Install"):
+                   "are experimental. Keep USB connected until the upload finishes.", "Install",
+                   "review", version=version, port=port):
         return
     if scan() != after or image_hashes(cli[-1]) != hashes:
         raise ValueError("The USB devices or build changed. Nothing was written.")
     print("Uploading. Keep the display connected and the computer awake…", flush=True)
+    status("upload")
     try:
         subprocess.run([*cli, "upload", "--fqbn", FQBN, "--port", port, "--input-dir",
                         ROOT / "build/touch", "firmware/audobd"], cwd=ROOT, env=env, check=True)
     except (OSError, subprocess.CalledProcessError, KeyboardInterrupt):
         raise SystemExit("Upload interrupted. Keep the board on the bench. Read docs/recovery.md before retrying.")
     print("Upload complete. Wait for restart, then check the touchscreen in Simulation.")
+    status("done")
 
 
 def windows_build(cli, jobs):
@@ -236,9 +290,21 @@ def lock_session(lock):
 
 
 def run():
+    global window
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build-only", action="store_true", help="Compile without USB discovery")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--build-only", action="store_true", help="Compile without USB discovery")
+    modes.add_argument("--mac-app", "--windows-app", dest="desktop", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.desktop:
+        if sys.stdin.isatty() or sys.stdout.isatty():
+            raise SystemExit("Open AudOBD Flasher from the desktop app.")
+        # Reserve the original output pipe for structured messages only. Build
+        # tools, USB discovery and compiler logs cannot generate a GUI prompt.
+        window = AppChannel(sys.stdin, os.fdopen(os.dup(1), "w", encoding="utf-8"))
+        signal.signal(signal.SIGTERM, cancelled)
+        os.dup2(2, 1)
+        status("check")
     cache = (Path(os.environ["LOCALAPPDATA"]) / "AudOBD" if WINDOWS else
              Path.home() / "Library/Caches/AudOBDFlasher")
     cache.mkdir(parents=True, exist_ok=True)
@@ -246,6 +312,7 @@ def run():
         try:
             lock_session(lock)
         except OSError:
+            status("busy")
             raise SystemExit("Another flasher is open. Finish that session first.")
         env = {k: v for k, v in os.environ.items() if not k.startswith(("ARDUINO_", "PYTHON"))}
         env["PYTHON_BIN"] = sys.executable
@@ -256,6 +323,7 @@ def run():
         cli, config = prepare(cache, "win64" if WINDOWS else platform.machine())
         env.update(ARDUINO_CLI=str(cli), ARDUINO_CONFIG_FILE=str(config))
         print("Building AudOBD Touch. The first build can take several minutes…", flush=True)
+        status("build")
         started = time.monotonic()
         command = [cli, "--config-file", config]
         build_cmd = windows_build(command, env["BUILD_JOBS"]) if WINDOWS else ["/bin/bash", "tools/build_touch.sh"]
@@ -271,7 +339,8 @@ def run():
         if WINDOWS:
             check_windows_build(config, env)
         print("Build complete. No display has been changed.", flush=True)
-        if not args.build_only and sys.stdin.isatty():
+        if not args.build_only and (window is not None or sys.stdin.isatty()):
+            status("scan")
             guide(command, env)
 
 
@@ -280,5 +349,10 @@ if __name__ == "__main__":
         run()
     except (EOFError, KeyboardInterrupt):
         sys.exit("\nStopped. If an upload was interrupted, read docs/recovery.md before retrying.")
+    except SystemExit as error:
+        if error.code:
+            failure(error)
+        raise
     except (OSError, subprocess.SubprocessError, ValueError) as error:
+        failure(error)
         sys.exit(f"Setup stopped. {error}\nCheck your connection and disk space, then reopen the flasher. See docs/troubleshooting.md.")

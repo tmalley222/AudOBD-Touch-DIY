@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="AudOBD Flasher" Manufacturer="AudOBD" Version="0.2.0"
+           Language="1033" UpgradeCode="AF67D986-E56A-46A9-81EC-1795DAF7D972">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64"
+             Manufacturer="AudOBD" Comments="Install AudOBD Touch on an ELEGOO E32R28T display." />
+    <Condition Message="AudOBD Flasher requires a 64-bit Intel or AMD Windows PC.">Installed OR (VersionNT64 AND NOT Arm64)</Condition>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of AudOBD Flasher is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="Gauge.ico" SourceFile="Gauge.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Gauge.ico" />
+    <Property Id="ARPHELPLINK" Value="https://audobd.pages.dev/setup" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="AudOBD Flasher">
+          <Component Id="Flasher" Guid="683F8C65-46A5-48E4-8D7A-4534E13048C8" Win64="yes">
+            <File Id="App" Name="AudOBD Flasher.exe" Source="AudOBDFlasher.exe" />
+            <Shortcut Id="Launch" Name="AudOBD Flasher" Directory="ProgramMenuFolder"
+                      Target="[#App]" WorkingDirectory="INSTALLDIR" Icon="Gauge.ico" />
+            <RemoveFolder Id="RemoveInstallerDir" Directory="INSTALLDIR" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\AudOBD\Flasher" Name="Installed"
+                           Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="ProductFeature" Title="AudOBD Flasher" Level="1">
+      <ComponentRef Id="Flasher" />
+    </Feature>
+    <UI>
+      <UIRef Id="WixUI_Minimal" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="OpenFlasher">
+        WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed
+      </Publish>
+    </UI>
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Open AudOBD Flasher" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#App]" />
+    <CustomAction Id="OpenFlasher" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
+  </Product>
+</Wix>

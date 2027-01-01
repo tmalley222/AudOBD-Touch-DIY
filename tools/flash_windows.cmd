@@ -4,6 +4,7 @@ set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerS
 set "mode="
 if not "%~2"=="" goto usage
 if "%~1"=="--build-only" set "mode=--build-only"
+if "%~1"=="--windows-app" set "mode=--windows-app"
 if not "%~1"=="" if not defined mode goto usage
 if /i not "%PROCESSOR_ARCHITECTURE%"=="AMD64" goto arch
 cd /d "%~dp0" || goto unpack

@@ -33,6 +33,7 @@ def check_public_path(name: str):
             "Unexpected release path")
     special = {
         ".gitattributes", ".gitignore", "LICENSE", "release.toml", "tools/flash_windows.cmd",
+        "tools/windows/Flasher.cs", "tools/windows/Setup.wxs", "tools/windows/build.cmd", "tests/windows/WindowTests.cs",
         ".github/ISSUE_TEMPLATE/config.yml", "suite/Cargo.lock",
         "signals/catalogue.json", "signals/settings.json",
         "firmware/audobd/partitions_touch.csv", "third-party/Sofia-Sans-OFL.txt",
@@ -60,9 +61,10 @@ def check_public_path(name: str):
     require(not any(p in private or p.endswith(suffixes) for p in parts),
             f"Companion or mobile build file excluded from public releases: {name}")
     if path.endswith(".swift"):
-        require(path == "suite/macos/package.swift" or
+        require(path in {"suite/macos/package.swift", "tools/mac/flasher.swift", "tools/mac/session.swift",
+                         "tools/mac/icon.swift", "tools/mac/disk.swift", "tests/mac/windowtests.swift"} or
                 path.startswith(("suite/macos/sources/flasher/", "suite/macos/tests/flashertests/")),
-                f"Unexpected Swift source outside the Mac Suite: {name}")
+                f"Unexpected Swift source outside the reviewed Mac projects: {name}")
 
 
 def check_public_file(name: str, data: bytes):

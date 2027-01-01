@@ -1,0 +1,925 @@
+
+
+
+
+[[signal]]
+name = "engine_speed"
+label = "Engine speed"
+short = "RPM"
+meaning = "Crankshaft speed"
+unit = "rpm"
+category = "engine"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 8000]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_0C"
+  type = "obd01"
+  pid = "0C"
+  width = 2
+  decode = "(A*256+B)/4"
+  preferred = true
+  [[signal.method]]
+  id = "uds22_F40C"
+  type = "uds22"
+  did = "F40C"
+  width = 2
+  decode = "(A*256+B)/4"
+  status = "CANDIDATE"
+
+[signal.display]
+scale = [0, 7000]
+
+[[signal]]
+name = "vehicle_speed"
+label = "Vehicle speed"
+short = "SPEED"
+unit = "km/h"
+category = "vehicle"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 300]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_0D"
+  type = "obd01"
+  pid = "0D"
+  width = 1
+  decode = "A"
+  preferred = true
+
+[signal.display]
+label = "Speed"
+scale = [0, 240]
+
+[[signal]]
+name = "throttle_position"
+label = "Throttle position"
+short = "THROTTLE"
+meaning = "How far open the throttle is (sensor A)"
+unit = "%"
+category = "air"
+kind = "actual"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_11"
+  type = "obd01"
+  pid = "11"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Throttle position"
+short = "THROTTLE"
+transform = "span"
+zero = 10.588
+full = 86.667
+scale = [0, 100]
+
+[[signal]]
+name = "throttle_commanded"
+label = "Commanded throttle actuator"
+meaning = "Throttle opening the ECU is asking for"
+short = "THR CMD"
+unit = "%"
+category = "air"
+kind = "requested"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_4C"
+  type = "obd01"
+  pid = "4C"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Throttle target"
+short = "THR CMD"
+transform = "span"
+zero = 0.392
+full = 67.059
+scale = [0, 100]
+
+[[signal]]
+name = "throttle_relative"
+label = "Relative throttle position"
+meaning = "Throttle position measured from its learned closed point"
+short = "THR REL"
+unit = "%"
+category = "air"
+kind = "calculated"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_45"
+  type = "obd01"
+  pid = "45"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Throttle opening"
+scale = [0, 100]
+
+[[signal]]
+name = "throttle_position_b"
+label = "Absolute throttle position B"
+meaning = "Second throttle position sensor; should track throttle position"
+short = "THROTTLE B"
+unit = "%"
+category = "air"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_47"
+  type = "obd01"
+  pid = "47"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Throttle sensor 2"
+scale = [0, 100]
+
+[[signal]]
+name = "pedal_d"
+label = "Accelerator pedal position D"
+meaning = "How far the accelerator pedal is pressed"
+short = "PEDAL"
+unit = "%"
+category = "driver"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_49"
+  type = "obd01"
+  pid = "49"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Gas pedal"
+short = "PEDAL"
+transform = "span"
+zero = 14.902
+full = 89.412
+scale = [0, 100]
+
+[[signal]]
+name = "pedal_e"
+label = "Accelerator pedal position E"
+short = "PEDAL E"
+meaning = "Redundant pedal track; checks pedal_d"
+unit = "%"
+category = "driver"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_4A"
+  type = "obd01"
+  pid = "4A"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Gas pedal (backup)"
+scale = [0, 100]
+
+[[signal]]
+name = "load_calculated"
+label = "Calculated engine load"
+meaning = "Share of the engine’s maximum airflow being used right now"
+short = "LOAD"
+unit = "%"
+category = "engine"
+kind = "calculated"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_04"
+  type = "obd01"
+  pid = "04"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Engine load"
+scale = [0, 100]
+
+[[signal]]
+name = "load_absolute"
+label = "Absolute load value"
+meaning = "Absolute load: air in each cylinder fill, 100% is a full naturally aspirated charge"
+short = "ABS LOAD"
+unit = "%"
+category = "engine"
+kind = "calculated"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 400]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_43"
+  type = "obd01"
+  pid = "43"
+  width = 2
+  decode = "(A*256+B)*100/255"
+  preferred = true
+
+[signal.display]
+label = "Air per stroke"
+scale = [0, 200]
+
+[[signal]]
+name = "ignition_timing"
+label = "Timing advance"
+short = "TIMING"
+meaning = "Ignition timing advance for cylinder 1, before TDC (J1979 definition)"
+unit = "deg"
+category = "combustion"
+kind = "actual"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-64, 64]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_0E"
+  type = "obd01"
+  pid = "0E"
+  width = 1
+  decode = "A/2-64"
+  preferred = true
+
+[signal.display]
+label = "Ignition timing"
+decimals = 1
+scale = [-15, 45]
+centre = 0
+
+[[signal]]
+name = "lambda_commanded"
+label = "Commanded equivalence ratio"
+short = "LAM CMD"
+meaning = "ECU requested lambda"
+unit = "lambda"
+category = "fueling"
+kind = "requested"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0.5, 2.0]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_44"
+  type = "obd01"
+  pid = "44"
+  width = 2
+  decode = "(A*256+B)*2/65536"
+  preferred = true
+
+[signal.display]
+label = "Lambda target"
+scale = [0.7, 1.3]
+centre = 1.0
+
+[[signal]]
+name = "lambda_b1s1"
+label = "Lambda, wide-range O2 sensor 1"
+short = "LAMBDA"
+meaning = "Measured equivalence ratio, bank 1 sensor 1"
+unit = "lambda"
+category = "fueling"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0.5, 2.0]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_34"
+  type = "obd01"
+  pid = "34"
+  width = 4
+  decode = "(A*256+B)*2/65536"
+  preferred = true
+
+[signal.display]
+label = "Lambda"
+scale = [0.7, 1.3]
+centre = 1.0
+
+[[signal]]
+name = "o2_b1s1_current"
+label = "O2 sensor 1 current"
+meaning = "Wideband sensor pump current; zero at lambda 1"
+short = "O2 CURR"
+unit = "mA"
+category = "fueling"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-128, 128]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_34_cur"
+  type = "obd01"
+  pid = "34"
+  width = 4
+  offset = 2
+  decode = "(A*256+B)/256-128"
+  preferred = true
+
+[signal.display]
+label = "O2 sensor current"
+scale = [-2, 2]
+centre = 0
+
+[[signal]]
+name = "lambda_o2s5"
+label = "Lambda, bank 2 (copy)"
+short = "LAMBDA S5"
+meaning = "Measured equivalence ratio, O2 sensor 5. The gauge labels it bank 2; which sensor this is depends on PID 13/1D layout and is not established."
+unit = "lambda"
+category = "fueling"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_38_b2s1"
+range = [0.5, 2.0]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_38"
+  type = "obd01"
+  pid = "38"
+  width = 4
+  decode = "(A*256+B)*2/65536"
+  preferred = true
+
+[[signal]]
+name = "fuel_rail_pressure"
+label = "Fuel rail pressure (gauge)"
+short = "RAIL"
+unit = "kPa"
+category = "fueling"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 655350]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_23"
+  type = "obd01"
+  pid = "23"
+  width = 2
+  decode = "(A*256+B)*10"
+  preferred = true
+
+[signal.display]
+label = "Fuel rail pressure"
+pressure = "high"
+scale = [0, 25000]
+
+[[signal]]
+name = "boost_commanded_a"
+label = "Commanded boost pressure A"
+short = "BOOST CMD"
+unit = "kPa"
+category = "air"
+kind = "requested"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = false
+unsupported_evidence = "Support bit absent in the development vehicle response."
+range = [0, 2048]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_70_cmd"
+  type = "obd01"
+  pid = "70"
+  width = 10
+  offset = 1
+  valid_if = "A & 1"
+  decode = "(A*256+B)/32"
+  preferred = true
+
+[[signal]]
+name = "boost_actual_a"
+label = "Actual boost pressure A"
+short = "BOOST"
+unit = "kPa"
+category = "air"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 2048]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_70_act"
+  type = "obd01"
+  pid = "70"
+  width = 10
+  offset = 3
+  valid_if = "A & 2"
+  decode = "(A*256+B)/32"
+  preferred = true
+
+[signal.display]
+label = "Boost"
+short = "BOOST"
+transform = "gauge_pressure"
+reference = "baro_pressure"
+scale = [-100, 120]
+centre = 0
+
+[[signal]]
+name = "charge_air_temp_b1s1"
+label = "Charge air cooler temperature B1S1"
+short = "CHG AIR"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-40, 215]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_77_b1s1"
+  type = "obd01"
+  pid = "77"
+  width = 5
+  offset = 1
+  valid_if = "A & 1"
+  decode = "A-40"
+  preferred = true
+
+[signal.display]
+label = "Charge air temp"
+scale = [0, 100]
+
+[[signal]]
+name = "intake_air_temp_b1s1"
+label = "Intake air temperature B1S1 (PID 68)"
+short = "INTAKE T"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-40, 215]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_68_b1s1"
+  type = "obd01"
+  pid = "68"
+  width = 7
+  offset = 1
+  valid_if = "A & 1"
+  decode = "A-40"
+  preferred = true
+
+[signal.display]
+label = "Intake air temp"
+scale = [-20, 80]
+
+[[signal]]
+name = "compressor_inlet_pressure_a"
+label = "Turbo/compressor inlet pressure A"
+meaning = "Pressure going into the supercharger"
+short = "SC INLET"
+unit = "kPa"
+category = "air"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 255]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_6F_a"
+  type = "obd01"
+  pid = "6F"
+  width = 3
+  offset = 1
+  valid_if = "A & 1"
+  decode = "A"
+  preferred = true
+
+[signal.display]
+label = "Supercharger inlet"
+scale = [50, 110]
+
+[[signal]]
+name = "coolant_temp"
+label = "Engine coolant temperature"
+short = "COOLANT"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-40, 215]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_05"
+  type = "obd01"
+  pid = "05"
+  width = 1
+  decode = "A-40"
+  preferred = true
+  [[signal.method]]
+  id = "uds22_F405"
+  type = "uds22"
+  did = "F405"
+  width = 1
+  decode = "A-40"
+  status = "CANDIDATE"
+
+[signal.display]
+label = "Coolant temp"
+scale = [40, 130]
+
+[[signal]]
+name = "ambient_temp"
+label = "Ambient air temperature"
+short = "AMBIENT"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-40, 215]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_46"
+  type = "obd01"
+  pid = "46"
+  width = 1
+  decode = "A-40"
+  preferred = true
+  [[signal.method]]
+  id = "uds22_F446"
+  type = "uds22"
+  did = "F446"
+  width = 1
+  decode = "A-40"
+  status = "CANDIDATE"
+
+[signal.display]
+label = "Outside temp"
+scale = [-20, 45]
+
+[[signal]]
+name = "catalyst_temp_b1s1"
+label = "Catalyst temperature B1S1"
+short = "CAT B1"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CANDIDATE"
+supported = true
+range = [-40, 6514]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_3C"
+  type = "obd01"
+  pid = "3C"
+  width = 2
+  decode = "(A*256+B)/10-40"
+  preferred = true
+
+[[signal]]
+name = "catalyst_temp_b2s1"
+label = "Catalyst temperature B2S1"
+short = "CAT B2"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CANDIDATE"
+supported = true
+range = [-40, 6514]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_3D"
+  type = "obd01"
+  pid = "3D"
+  width = 2
+  decode = "(A*256+B)/10-40"
+  preferred = true
+
+[[signal]]
+name = "stft_b1"
+label = "Short-term fuel trim bank 1"
+meaning = "Fast fuel correction, bank 1; positive means adding fuel"
+short = "STFT B1"
+unit = "%"
+category = "fueling"
+kind = "corrected"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-100, 99.3]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_06"
+  type = "obd01"
+  pid = "06"
+  width = 1
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[signal.display]
+label = "Short fuel trim B1"
+decimals = 1
+scale = [-25, 25]
+centre = 0
+
+[[signal]]
+name = "ltft_b1"
+label = "Long-term fuel trim bank 1"
+meaning = "Learned fuel correction, bank 1; positive means adding fuel"
+short = "LTFT B1"
+unit = "%"
+category = "fueling"
+kind = "corrected"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-100, 99.3]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_07"
+  type = "obd01"
+  pid = "07"
+  width = 1
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[signal.display]
+label = "Long fuel trim B1"
+decimals = 1
+scale = [-25, 25]
+centre = 0
+
+[[signal]]
+name = "stft_b2"
+label = "Short-term fuel trim bank 2"
+meaning = "Fast fuel correction, bank 2; positive means adding fuel"
+short = "STFT B2"
+unit = "%"
+category = "fueling"
+kind = "corrected"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-100, 99.3]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_08"
+  type = "obd01"
+  pid = "08"
+  width = 1
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[signal.display]
+label = "Short fuel trim B2"
+decimals = 1
+scale = [-25, 25]
+centre = 0
+
+[[signal]]
+name = "ltft_b2"
+label = "Long-term fuel trim bank 2"
+meaning = "Learned fuel correction, bank 2; positive means adding fuel"
+short = "LTFT B2"
+unit = "%"
+category = "fueling"
+kind = "corrected"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-100, 99.3]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_09"
+  type = "obd01"
+  pid = "09"
+  width = 1
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[signal.display]
+label = "Long fuel trim B2"
+decimals = 1
+scale = [-25, 25]
+centre = 0
+
+[[signal]]
+name = "fuel_system_status"
+label = "Fuel system status (bank 1)"
+short = "FUEL SYS"
+meaning = "1=open loop cold, 2=closed loop, 4=open loop load/decel, 8=open loop fault, 16=closed loop with fault"
+unit = "enum"
+category = "fueling"
+kind = "status"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_03"
+  type = "obd01"
+  pid = "03"
+  width = 2
+  decode = "A"
+  preferred = true
+
+[signal.display]
+label = "Fuel control"
+short = "FUEL SYS"
+transform = "enum"
+states = { "0" = "Off", "1" = "Open cold", "2" = "Closed loop", "4" = "Open load", "8" = "Open fault", "16" = "Closed fault" }
+gauge_states = { "0" = "Off", "1" = "OL cold", "2" = "CL", "4" = "OL load", "8" = "OL flt", "16" = "CL flt" }
+
+[[signal]]
+name = "control_module_voltage"
+label = "Control module voltage"
+short = "VOLTS"
+unit = "V"
+category = "electrical"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 65.5]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_42"
+  type = "obd01"
+  pid = "42"
+  width = 2
+  decode = "(A*256+B)/1000"
+  preferred = true
+
+[signal.display]
+label = "Battery voltage"
+scale = [11, 15.5]
+
+[[signal]]
+name = "baro_pressure"
+label = "Barometric pressure"
+short = "BARO"
+unit = "kPa"
+category = "air"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [50, 110]
+tier = "SLOW"
+target_hz = 0.2
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_33"
+  type = "obd01"
+  pid = "33"
+  width = 1
+  decode = "A"
+  preferred = true
+
+[signal.display]
+label = "Barometric pressure"
+scale = [80, 105]
+
+[[signal]]
+name = "fuel_level"
+label = "Fuel tank level"
+short = "FUEL"
+unit = "%"
+category = "vehicle"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "SLOW"
+target_hz = 0.2
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_2F"
+  type = "obd01"
+  pid = "2F"
+  width = 1
+  decode = "A*100/255"
+  preferred = true
+
+[signal.display]
+label = "Fuel level"
+scale = [0, 100]
+
+[[signal]]
+name = "run_time"
+label = "Run time since engine start"
+short = "RUNTIME"
+unit = "s"
+category = "engine"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "SLOW"
+target_hz = 0.2
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_1F"
+  type = "obd01"
+  pid = "1F"
+  width = 2
+  decode = "A*256+B"
+  preferred = true
+
+[signal.display]
+label = "Engine run time"
+transform = "duration"
+scale = [0, 3600]

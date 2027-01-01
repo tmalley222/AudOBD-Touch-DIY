@@ -1,0 +1,388 @@
+# Screen layouts. The knob steps through eight, in this order: big, trend,
+# dial, bar, dual, dualtrend, quad, peaks (faces.cpp draws them). graph,
+# bars, shift, pair, link and blank are RETIRED -- never selectable -- and
+# stay listed only because saved settings store a view by its index here.
+# APPEND ONLY.
+#
+# `slots` is how many readings the view shows at once.
+
+[[view]]
+name = "big"
+label = "Big"
+description = "One value, full panel. The most readable thing a 128x64 mono screen can do."
+slots = 1
+
+[[view]]
+name = "dual"
+label = "Two"
+description = "Two values side by side, each with its label."
+slots = 2
+
+[[view]]
+name = "quad"
+label = "Four"
+description = "Four numbers. Numbers only: nothing else fits a quarter of the panel honestly."
+slots = 4
+
+[[view]]
+name = "trend"
+label = "Big + graph"
+description = "One reading over its own recent trace. Good for watching something settle or climb."
+slots = 1
+
+[[view]]
+name = "graph"
+label = "Rolling graph"
+description = "A trace alone, full panel, with its range labelled."
+slots = 1
+
+[[view]]
+name = "bars"
+label = "Bar row"
+description = "Four tracked bars against each signal's own range. Shape at a glance rather than digits."
+slots = 4
+
+[[view]]
+name = "dial"
+label = "Dial"
+description = "One reading on an arc gauge against its fixed scale, with the session high marked."
+slots = 1
+
+[[view]]
+name = "peaks"
+label = "Peaks"
+description = "The highest value each signal has reached since the gauge came up, four up. Resets on power."
+slots = 4
+
+[[view]]
+name = "shift"
+label = "Shift light"
+description = "Full-panel rpm bar that fills and then flashes. Readable without looking directly at it."
+slots = 1
+
+[[view]]
+name = "pair"
+label = "Pair and delta"
+description = "Two related values and the difference between them. Built for actual against target -- rail pressure against its setpoint, lambda against commanded."
+slots = 2
+
+# Utility views. Always available, never part of a preset.
+
+[[view]]
+name = "link"
+label = "Link status"
+utility = true
+description = "Adapter state, achieved request rate against planned, and the connection interval the adapter granted."
+slots = 0
+
+[[view]]
+name = "blank"
+label = "Blank"
+utility = true
+description = "Off. Nothing lights up."
+slots = 0
+
+# The two views added with the face overhaul.
+
+[[view]]
+name = "bar"
+label = "Bar"
+description = "One reading over a bar on its fixed scale, with the session high marked."
+slots = 1
+
+[[view]]
+name = "dualtrend"
+label = "Two + graphs"
+description = "Two readings, each beside its own recent trace."
+slots = 2
+
+# ---------------------------------------------------------------------------
+# What the pickers offer, on the phone and on the Touch, in this order. Every
+# gauge-eligible reading appears exactly once (tools/gen.py fails otherwise).
+
+[[group]]
+name = "Everyday"
+signals = [
+  "engine_speed",
+  "vehicle_speed",
+  "gear_uds",
+  "boost_actual_a",
+  "did_39c1",
+  "did_437c",
+  "pedal_d",
+  "coolant_temp",
+  "oil_temp",
+  "atf_temp",
+  "charge_air_temp_b1s1",
+  "intake_air_temp_b1s1",
+  "ambient_temp",
+  "fuel_level",
+  "control_module_voltage",
+]
+
+[[group]]
+name = "Power and torque"
+signals = [
+  "load_calculated",
+  "load_absolute",
+  "oil_pressure_uds",
+  "did_209b",
+  "did_2017",
+  "did_437d",
+  "did_588d",
+  "run_time",
+]
+
+[[group]]
+name = "Boost and air"
+signals = [
+  "map_uds",
+  "did_2029",
+  "compressor_inlet_pressure_a",
+  "baro_pressure",
+  "did_2981",
+  "did_2982",
+  "throttle_position",
+  "throttle_commanded",
+  "did_2032",
+  "did_29d1",
+  "did_4190",
+  "did_3974",
+  "did_206a",
+  "did_206c",
+  "pedal_e",
+  "throttle_relative",
+  "throttle_position_b",
+  "did_29c8",
+  "did_29c9",
+]
+
+[[group]]
+name = "Fuel"
+signals = [
+  "lambda_b1s1",
+  "lambda_b2s1",
+  "lambda_commanded",
+  "fuel_rail_pressure",
+  "rail_pressure_target",
+  "did_2025",
+  "did_2932",
+  "stft_b1",
+  "ltft_b1",
+  "stft_b2",
+  "ltft_b2",
+  "did_2097",
+  "fuel_system_status",
+  "did_40db",
+  "did_51d8",
+  "o2_b1s1_current",
+  "o2_b2s1_current",
+]
+
+[[group]]
+name = "Ignition and knock"
+signals = [
+  "ignition_timing",
+  "timing_retard_cyl1",
+  "timing_retard_cyl2",
+  "timing_retard_cyl3",
+  "timing_retard_cyl4",
+  "timing_retard_cyl5",
+  "timing_retard_cyl6",
+]
+
+[[group]]
+name = "Temperatures and cooling"
+signals = [
+  "charge_air_temp_b2s1",
+  "oil_temp_calculated",
+  "did_296f",
+  "did_468d",
+  "fan_1_activation",
+  "fan_2_activation",
+  "did_421c",
+  "did_3d73",
+]
+
+[[group]]
+name = "Gearbox"
+signals = [
+  "transmission_module_temp",
+  "tcu_did_2131",
+  "tcu_did_2102",
+  "tcu_did_2103",
+  "tcu_did_2b1b",
+  "tcu_did_2b1c",
+  "tcu_did_2b1d",
+  "tcu_did_2b1e",
+]
+
+[[group]]
+name = "Misfires and self-tests"
+signals = [
+  "misfire_cyl1",
+  "misfire_cyl2",
+  "misfire_cyl3",
+  "misfire_cyl4",
+  "misfire_cyl5",
+  "misfire_cyl6",
+  "did_20a2",
+  "did_20a3",
+  "did_5122",
+  "di_count",
+]
+
+[[group]]
+name = "Electrical"
+signals = [
+  "battery_voltage_uds",
+]
+
+# ---------------------------------------------------------------------------
+# The knob's default reading order. Turning the knob walks this list, one
+# page at a time: one reading on Big, two on Two, four on Four. Pages start
+# on multiples of the view's slot count, so it is laid out in fours -- each
+# row below is one Four page and two Two pages that belong together. The
+# app can reorder and hide readings; this is what "Reset" goes back to.
+# Every reading that is not marked `extra` must appear exactly once
+# (tools/gen.py fails otherwise); the app can add the extras.
+
+[knob]
+order = [
+  "boost_actual_a", "engine_speed", "ignition_timing", "pedal_d",
+  "lambda_b1s1", "lambda_commanded", "stft_b1", "ltft_b1",
+  "stft_b2", "ltft_b2", "fuel_system_status", "load_calculated",
+  "fuel_rail_pressure", "rail_pressure_target", "load_absolute", "throttle_position",
+  "charge_air_temp_b1s1", "intake_air_temp_b1s1", "ambient_temp", "coolant_temp",
+  "control_module_voltage", "vehicle_speed", "fuel_level", "run_time",
+  "throttle_commanded", "throttle_relative", "throttle_position_b", "pedal_e",
+  "compressor_inlet_pressure_a", "baro_pressure", "o2_b1s1_current",
+  "charge_air_temp_b2s1", "oil_temp", "oil_temp_calculated",
+  "transmission_module_temp", "atf_temp", "lambda_b2s1", "o2_b2s1_current",
+  "fan_1_activation", "fan_2_activation", "battery_voltage_uds",
+]
+
+# ---------------------------------------------------------------------------
+# Slot styles. A screen's layout says how many readings it shows; each slot's
+# style says how that one reading is drawn. Styles are presentation only:
+# they never add a request, and every one draws against the signal's fixed
+# [signal.display] scale, never an auto-range.
+#
+# APPEND ONLY. The gauge stores a slot's style as its index here. Inserting a
+# style re-points every saved slot after it. Names travel over the wire.
+#
+# Every style must render inside 128x64, 64x128, 64x64 and 64x32 cells (the
+# landscape and portrait Big/Two/Four layouts). A style that has no honest
+# small form falls back to its number. Text-valued readings (fuel system
+# state) always draw as text.
+
+[[style]]
+name = "number"
+label = "Number"
+description = "The reading in the gauge's own font, with its label and unit."
+
+[[style]]
+name = "sweep"
+label = "Sweep"
+description = "A bold half-ellipse that fills with the reading, seven-segment digits inside."
+needs = "scale"
+
+[[style]]
+name = "strip"
+label = "Segment strip"
+description = "Rising segments light from the left, seven-segment digits below."
+needs = "scale"
+
+[[style]]
+name = "numtrace"
+label = "Number + trace"
+description = "Large digits over the reading's own recent history on its fixed scale. Missing samples are gaps."
+needs = "history"
+
+[[style]]
+name = "digits"
+label = "Seven-segment"
+description = "Nothing but big seven-segment digits, label and unit."
+
+[[style]]
+name = "blocks"
+label = "Block digits"
+description = "Big pixel-block digits, the loudest numerals the panel can draw."
+
+[[style]]
+name = "dial"
+label = "Needle dial"
+description = "A 270 degree dial with ticks and a needle, digits beside it."
+needs = "scale"
+
+[[style]]
+name = "tape"
+label = "Vertical scale"
+description = "A tall segment scale with a pointer, digits to the right."
+needs = "scale"
+
+[[style]]
+name = "wings"
+label = "Wings"
+description = "Mirrored segment wings that spread up both sides as the reading rises."
+needs = "scale"
+
+[[style]]
+name = "outline"
+label = "Outline"
+description = "The reading runs around the slot's border, digits in the middle."
+needs = "scale"
+
+[[style]]
+name = "bar"
+label = "Solid bar"
+description = "Digits over a solid bar with tick marks."
+needs = "scale"
+
+[[style]]
+name = "graph"
+label = "Graph"
+description = "The recent trace alone, with the scale's top and bottom labelled."
+needs = "history"
+
+[[style]]
+name = "centre"
+label = "Centre bar"
+description = "A bar that grows either way from the signal's centre: timing, trims, boost against vacuum, lambda against 1.00."
+needs = "scale"
+
+[[style]]
+name = "ring"
+label = "Ring"
+description = "A filled ring with the digits in the middle."
+needs = "scale"
+
+[[style]]
+name = "range"
+label = "Session range"
+description = "The lowest and highest reading since power-up as a band, with the current reading marked on it."
+needs = "history"
+
+[[style]]
+name = "delta"
+label = "Change"
+description = "The reading and how far it moved in the last five seconds, as a signed bar and arrow."
+needs = "history"
+
+[[style]]
+name = "peak"
+label = "Peak marker"
+description = "The reading on a bar, with a pip left at the session high and its value."
+needs = "history"
+
+[[style]]
+name = "columns"
+label = "Columns"
+description = "Recent history as solid columns. Survives direct sunlight better than a thin trace."
+needs = "history"
+
+[[style]]
+name = "quiet"
+label = "Quiet"
+description = "A hairline while the reading is normal; the full number appears only at a warning. Only coolant, charge air and voltage have warnings; others show their number."
+needs = "scale"

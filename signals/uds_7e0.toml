@@ -1,0 +1,276 @@
+
+
+
+
+[[signal]]
+name = "map_uds"
+label = "Manifold pressure, absolute"
+short = "MAP ABS"
+meaning = "Pressure after the throttle, from zero, not from outside air"
+unit = "kPa"
+category = "air"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 400]
+tier = "FAST"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_202A"
+  type = "uds22"
+  did = "202A"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 250]
+
+[[signal]]
+name = "rail_pressure_target"
+label = "Fuel rail pressure target (UDS 293B)"
+short = "RAIL TGT"
+meaning = "Commanded rail pressure. Raw x10 = kPa; clips at 1999 = 200 bar."
+unit = "kPa"
+category = "fueling"
+kind = "requested"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 25000]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_293B"
+  type = "uds22"
+  did = "293B"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)*10"
+  preferred = true
+
+[signal.display]
+label = "Fuel rail target"
+pressure = "high"
+scale = [0, 25000]
+
+[[signal]]
+name = "oil_pressure_uds"
+label = "Engine drag torque"
+short = "DRAG TQ"
+meaning = "Torque lost to friction. Higher with cold oil and at high RPM."
+unit = "Nm"
+category = "engine"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-100, 1000]
+tier = "MEDIUM"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_209C"
+  type = "uds22"
+  did = "209C"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 80]
+
+[[signal]]
+name = "did_202C"
+label = "Coolant temperature (copy)"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_05"
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_202C"
+  type = "uds22"
+  did = "202C"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/10"
+  preferred = true
+
+[[signal]]
+name = "did_203E"
+label = "203E (engine-metal temperature?)"
+unit = "degC"
+category = "thermal"
+kind = "measured"
+decode_status = "CANDIDATE"
+identity_status = "CANDIDATE"
+supported = true
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_203E"
+  type = "uds22"
+  did = "203E"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/10"
+  preferred = true
+
+[[signal]]
+name = "did_2055"
+label = "Fan 1 activation (copy)"
+meaning = "Fan 1 activation command, not temperature"
+unit = "%"
+category = "thermal"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_engine_2055_fan1"
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_2055"
+  type = "uds22"
+  did = "2055"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/100"
+  preferred = true
+
+[[signal]]
+name = "did_2981"
+label = "Bypass flap target"
+short = "BYP TGT"
+meaning = "Supercharger bypass. 0 is shut, for full boost."
+unit = "%"
+category = "air"
+kind = "calculated"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "MEDIUM"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_2981"
+  type = "uds22"
+  did = "2981"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+scale = [0, 100]
+
+[[signal]]
+name = "did_2982"
+label = "Bypass flap"
+short = "BYPASS"
+meaning = "Supercharger bypass. 0 is shut, for full boost."
+unit = "%"
+category = "air"
+kind = "calculated"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "MEDIUM"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_2982"
+  type = "uds22"
+  did = "2982"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+scale = [0, 100]
+
+[[signal]]
+name = "gear_uds"
+label = "Gear"
+short = "GEAR"
+meaning = "Gear the engine computer sees"
+unit = "enum"
+category = "transmission"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "MEDIUM"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_210F"
+  type = "uds22"
+  did = "210F"
+  width = 2
+  session = "extended"
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+transform = "enum"
+states = { "0" = "1st", "1" = "2nd", "2" = "3rd", "3" = "4th", "4" = "5th", "5" = "6th", "8" = "None", "9" = "8th", "10" = "7th" }
+gauge_states = { "0" = "1", "1" = "2", "2" = "3", "3" = "4", "4" = "5", "5" = "6", "8" = "-", "9" = "8", "10" = "7" }
+
+[[signal]]
+name = "battery_voltage_uds"
+label = "Battery voltage (UDS 2A07)"
+short = "VOLTS UDS"
+unit = "V"
+category = "electrical"
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [8, 18]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_2A07"
+  type = "uds22"
+  did = "2A07"
+  width = 2
+  session = "extended"
+  decode = "(A*256+B)/1000"
+  preferred = true
+
+[signal.display]
+label = "Battery voltage"
+scale = [11, 15.5]
+
+[[signal]]
+name = "throttle_uds"
+label = "Throttle position (copy)"
+short = "THR UDS"
+unit = "%"
+category = "air"
+kind = "actual"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_11"
+range = [0, 100]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_F411"
+  type = "uds22"
+  did = "F411"
+  width = 1
+  decode = "A*100/255"
+  preferred = true

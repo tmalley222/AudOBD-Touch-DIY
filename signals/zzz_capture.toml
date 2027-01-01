@@ -1,0 +1,4578 @@
+
+
+
+
+[[signal]]
+name = "timing_retard_cyl1"
+label = "Knock retard, cylinder 1"
+short = "KNOCK 1"
+meaning = "Timing pulled for knock. Zero is best."
+unit = "deg"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_200a"
+  type = "uds22"
+  did = "200A"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-12, 0]
+
+[[signal]]
+name = "timing_retard_cyl2"
+label = "Knock retard, cylinder 2"
+short = "KNOCK 2"
+meaning = "Timing pulled for knock. Zero is best."
+unit = "deg"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_200b"
+  type = "uds22"
+  did = "200B"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-12, 0]
+
+[[signal]]
+name = "timing_retard_cyl3"
+label = "Knock retard, cylinder 3"
+short = "KNOCK 3"
+meaning = "Timing pulled for knock. Zero is best."
+unit = "deg"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_200c"
+  type = "uds22"
+  did = "200C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-12, 0]
+
+[[signal]]
+name = "timing_retard_cyl4"
+label = "Knock retard, cylinder 4"
+short = "KNOCK 4"
+meaning = "Timing pulled for knock. Zero is best."
+unit = "deg"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_200d"
+  type = "uds22"
+  did = "200D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-12, 0]
+
+[[signal]]
+name = "timing_retard_cyl5"
+label = "Knock retard, cylinder 5"
+short = "KNOCK 5"
+meaning = "Timing pulled for knock. Zero is best."
+unit = "deg"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_200e"
+  type = "uds22"
+  did = "200E"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-12, 0]
+
+[[signal]]
+name = "timing_retard_cyl6"
+label = "Knock retard, cylinder 6"
+short = "KNOCK 6"
+meaning = "Timing pulled for knock. Zero is best."
+unit = "deg"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_200f"
+  type = "uds22"
+  did = "200F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-12, 0]
+
+[[signal]]
+name = "did_2017"
+label = "A/C compressor torque"
+short = "AC TQ"
+meaning = "Minus is load on the engine. Zero when off."
+unit = "Nm"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2017"
+  type = "uds22"
+  did = "2017"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-20, 0]
+
+[[signal]]
+name = "cam_exhaust_target_b1"
+label = "Exhaust cam B1 target"
+short = "CAM_EXHAUS"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2019"
+  type = "uds22"
+  did = "2019"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_exhaust_actual_b1"
+label = "Exhaust cam B1 actual"
+short = "CAM_EXHAUS"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_201a"
+  type = "uds22"
+  did = "201A"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_exhaust_target_b2"
+label = "Exhaust cam B2 target"
+short = "CAM_EXHAUS"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_201b"
+  type = "uds22"
+  did = "201B"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_exhaust_actual_b2"
+label = "Exhaust cam B2 actual"
+short = "CAM_EXHAUS"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_201c"
+  type = "uds22"
+  did = "201C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_intake_target_b1"
+label = "Intake cam B1 target"
+short = "CAM_INTAKE"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_201d"
+  type = "uds22"
+  did = "201D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_intake_actual_b1"
+label = "Intake cam B1 actual"
+short = "CAM_INTAKE"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_201e"
+  type = "uds22"
+  did = "201E"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_intake_target_b2"
+label = "Intake cam B2 target"
+short = "CAM_INTAKE"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_201f"
+  type = "uds22"
+  did = "201F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_intake_actual_b2"
+label = "Intake cam B2 actual"
+short = "CAM_INTAKE"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2020"
+  type = "uds22"
+  did = "2020"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_adaptation_b1"
+label = "Intake phase adaptation B1"
+short = "CAM_ADAPTA"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2021"
+  type = "uds22"
+  did = "2021"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "cam_adaptation_b2"
+label = "Intake phase adaptation B2"
+short = "CAM_ADAPTA"
+unit = "raw"
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2022"
+  type = "uds22"
+  did = "2022"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_2025"
+label = "Low-side fuel pressure"
+short = "LP FUEL"
+meaning = "From the tank pump to the high-pressure pump"
+unit = "kPa"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2025"
+  type = "uds22"
+  did = "2025"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+pressure = "high"
+decimals = 1
+scale = [0, 1000]
+
+[[signal]]
+name = "did_2027"
+label = "Fuel rail pressure (copy)"
+short = "DID_2027"
+unit = "kPa"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_23"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2027"
+  type = "uds22"
+  did = "2027"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)*10"
+  preferred = true
+
+[[signal]]
+name = "did_2028"
+label = "Fuel pump activation"
+short = "DID_2028"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2028"
+  type = "uds22"
+  did = "2028"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_2029"
+label = "Pressure before throttle"
+short = "PRE THR"
+meaning = "Absolute. Equals outside air at idle, drops as airflow rises."
+unit = "kPa"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2029"
+  type = "uds22"
+  did = "2029"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 110]
+
+[[signal]]
+name = "oil_temp"
+label = "Engine oil temperature"
+short = "OIL_TEMP"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+range = [-40, 180]
+  [[signal.method]]
+  id = "uds22_engine_202f"
+  type = "uds22"
+  did = "202F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10-273.15"
+  preferred = true
+[signal.display]
+label = "Engine oil temperature"
+scale = [-40, 180]
+
+[[signal]]
+name = "did_2032"
+label = "Airflow"
+short = "AIRFLOW"
+meaning = "Air into the engine"
+unit = "kg/h"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2032"
+  type = "uds22"
+  did = "2032"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+scale = [0, 1500]
+
+[[signal]]
+name = "did_2037"
+label = "Air mass specified"
+short = "DID_2037"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2037"
+  type = "uds22"
+  did = "2037"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_2050"
+label = "Generator load"
+short = "DID_2050"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2050"
+  type = "uds22"
+  did = "2050"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "fan_2_activation"
+label = "Fan 2 activation"
+short = "FAN 2"
+unit = "%"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "SLOW"
+range = [0, 100]
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2056"
+  type = "uds22"
+  did = "2056"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+label = "Fan 2 activation"
+scale = [0, 100]
+
+[[signal]]
+name = "did_206a"
+label = "Runner flap 1 position"
+short = "RUNNER 1"
+meaning = "0 is open, 100 is shut"
+unit = "%"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_206a"
+  type = "uds22"
+  did = "206A"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+scale = [0, 100]
+
+[[signal]]
+name = "did_206c"
+label = "Runner flap 2 position"
+short = "RUNNER 2"
+meaning = "0 is open, 100 is shut"
+unit = "%"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_206c"
+  type = "uds22"
+  did = "206C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+scale = [0, 100]
+
+[[signal]]
+name = "did_2097"
+label = "Fuel per stroke"
+short = "FUEL STRK"
+meaning = "Fuel injected per stroke"
+unit = "mg"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2097"
+  type = "uds22"
+  did = "2097"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+scale = [0, 120]
+
+[[signal]]
+name = "did_209b"
+label = "Accessory torque"
+short = "ACCESS TQ"
+meaning = "A/C, alternator and supercharger drive"
+unit = "Nm"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_209b"
+  type = "uds22"
+  did = "209B"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 80]
+
+[[signal]]
+name = "did_20a0"
+label = "Clutch protection torque limit"
+short = "DID_20A0"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20a0"
+  type = "uds22"
+  did = "20A0"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "oil_temp_calculated"
+label = "Calculated oil temperature"
+short = "OIL_TEMP_C"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+range = [-40, 180]
+  [[signal.method]]
+  id = "uds22_engine_20a1"
+  type = "uds22"
+  did = "20A1"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+label = "Calculated oil temperature"
+scale = [-40, 180]
+
+[[signal]]
+name = "did_20a2"
+label = "Oil pump stage"
+short = "OIL PUMP"
+meaning = "Stage the ECU is asking for"
+unit = "enum"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20a2"
+  type = "uds22"
+  did = "20A2"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+[signal.display]
+transform = "enum"
+states = { "217" = "High", "219" = "Low" }
+gauge_states = { "217" = "High", "219" = "Low" }
+
+[[signal]]
+name = "did_20a3"
+label = "Oil pressure switches"
+short = "OIL SW"
+meaning = "Stage the switches report"
+unit = "enum"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20a3"
+  type = "uds22"
+  did = "20A3"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+[signal.display]
+transform = "enum"
+states = { "0" = "Off", "1" = "Low", "3" = "High" }
+gauge_states = { "0" = "Off", "1" = "Low", "3" = "High" }
+
+[[signal]]
+name = "did_20b2"
+label = "Runner closed offset voltage 1"
+short = "DID_20B2"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20b2"
+  type = "uds22"
+  did = "20B2"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_20b4"
+label = "Runner closed offset voltage 2"
+short = "DID_20B4"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20b4"
+  type = "uds22"
+  did = "20B4"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_20bb"
+label = "Rail pressure control deviation"
+short = "DID_20BB"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20bb"
+  type = "uds22"
+  did = "20BB"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_20ee"
+label = "Oil control short-trip test status"
+short = "DID_20EE"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_20ee"
+  type = "uds22"
+  did = "20EE"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "misfire_cyl1"
+label = "Misfires, cylinder 1"
+short = "MISFIRE 1"
+meaning = "Usually zero. When it resets is not known."
+unit = ""
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_291d"
+  type = "uds22"
+  did = "291D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 20]
+
+[[signal]]
+name = "misfire_cyl2"
+label = "Misfires, cylinder 2"
+short = "MISFIRE 2"
+meaning = "Usually zero. When it resets is not known."
+unit = ""
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_291e"
+  type = "uds22"
+  did = "291E"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 20]
+
+[[signal]]
+name = "misfire_cyl3"
+label = "Misfires, cylinder 3"
+short = "MISFIRE 3"
+meaning = "Usually zero. When it resets is not known."
+unit = ""
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_291f"
+  type = "uds22"
+  did = "291F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 20]
+
+[[signal]]
+name = "misfire_cyl4"
+label = "Misfires, cylinder 4"
+short = "MISFIRE 4"
+meaning = "Usually zero. When it resets is not known."
+unit = ""
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2920"
+  type = "uds22"
+  did = "2920"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 20]
+
+[[signal]]
+name = "did_2930"
+label = "Intake cam B1 activation"
+short = "DID_2930"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2930"
+  type = "uds22"
+  did = "2930"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_2932"
+label = "Low-side fuel target"
+short = "LP TGT"
+meaning = "Low-side pressure the ECU wants"
+unit = "kPa"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2932"
+  type = "uds22"
+  did = "2932"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+pressure = "high"
+decimals = 1
+scale = [0, 1000]
+
+[[signal]]
+name = "did_2963"
+label = "High-pressure pump volume deviation"
+short = "DID_2963"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2963"
+  type = "uds22"
+  did = "2963"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_2964"
+label = "High-pressure pump injection volume"
+short = "DID_2964"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2964"
+  type = "uds22"
+  did = "2964"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_296f"
+label = "Exhaust before catalyst, bank 1"
+short = "EGT B1"
+meaning = "Probably an ECU estimate, not a sensor"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_296f"
+  type = "uds22"
+  did = "296F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 1000]
+
+[[signal]]
+name = "did_29c8"
+label = "Runner flap 1 sensor"
+short = "RUNNER 1 V"
+meaning = "Position sensor voltage. The two move opposite ways."
+unit = "V"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_29c8"
+  type = "uds22"
+  did = "29C8"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/1000"
+  preferred = true
+[signal.display]
+decimals = 2
+scale = [0, 5]
+
+[[signal]]
+name = "did_29c9"
+label = "Runner flap 2 sensor"
+short = "RUNNER 2 V"
+meaning = "Position sensor voltage. The two move opposite ways."
+unit = "V"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_29c9"
+  type = "uds22"
+  did = "29C9"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/1000"
+  preferred = true
+[signal.display]
+decimals = 2
+scale = [0, 5]
+
+[[signal]]
+name = "did_29d1"
+label = "Air per stroke"
+short = "AIR STROKE"
+meaning = "Reads up to 327 mg. Over range under load."
+unit = "mg"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 327.665]
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_29d1"
+  type = "uds22"
+  did = "29D1"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 330]
+
+[[signal]]
+name = "did_29d5"
+label = "Requested transmission torque"
+short = "DID_29D5"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_29d5"
+  type = "uds22"
+  did = "29D5"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_2a32"
+label = "Manifold pressure, absolute (copy)"
+short = "DID_2A32"
+unit = "kPa"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_202A"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2a32"
+  type = "uds22"
+  did = "2A32"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+
+[[signal]]
+name = "did_392a"
+label = "Engine temperature management sensor"
+short = "DID_392A"
+unit = "raw"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_392a"
+  type = "uds22"
+  did = "392A"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3959"
+label = "Exhaust cam B1 activation"
+short = "DID_3959"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3959"
+  type = "uds22"
+  did = "3959"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_395a"
+label = "Exhaust cam B2 activation"
+short = "DID_395A"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_395a"
+  type = "uds22"
+  did = "395A"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_395b"
+label = "Intake cam B2 activation"
+short = "DID_395B"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_395b"
+  type = "uds22"
+  did = "395B"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3960"
+label = "Knock sensor voltage cylinder 1"
+short = "DID_3960"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3960"
+  type = "uds22"
+  did = "3960"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3961"
+label = "Knock sensor voltage cylinder 2"
+short = "DID_3961"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3961"
+  type = "uds22"
+  did = "3961"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3962"
+label = "Knock sensor voltage cylinder 3"
+short = "DID_3962"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3962"
+  type = "uds22"
+  did = "3962"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3963"
+label = "Knock sensor voltage cylinder 4"
+short = "DID_3963"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3963"
+  type = "uds22"
+  did = "3963"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3972"
+label = "Exhaust flap B1 state"
+short = "DID_3972"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3972"
+  type = "uds22"
+  did = "3972"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "did_3974"
+label = "Runner flaps"
+short = "RUNNERS"
+meaning = "Intake runner flaps. Shut at idle, open under load."
+unit = "enum"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3974"
+  type = "uds22"
+  did = "3974"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+[signal.display]
+transform = "enum"
+states = { "0" = "Open", "1" = "Shut" }
+gauge_states = { "0" = "Open", "1" = "Shut" }
+
+[[signal]]
+name = "misfire_cyl5"
+label = "Misfires, cylinder 5"
+short = "MISFIRE 5"
+meaning = "Usually zero. When it resets is not known."
+unit = ""
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_398a"
+  type = "uds22"
+  did = "398A"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 20]
+
+[[signal]]
+name = "misfire_cyl6"
+label = "Misfires, cylinder 6"
+short = "MISFIRE 6"
+meaning = "Usually zero. When it resets is not known."
+unit = ""
+category = "timing"
+family = "timing"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_398b"
+  type = "uds22"
+  did = "398B"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 20]
+
+[[signal]]
+name = "did_3996"
+label = "Mixture partial-load adaptation"
+short = "DID_3996"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3996"
+  type = "uds22"
+  did = "3996"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_3997"
+label = "Mixture idle adaptation"
+short = "DID_3997"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3997"
+  type = "uds22"
+  did = "3997"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_39c0"
+label = "Manifold pressure, absolute (copy)"
+short = "DID_39C0"
+unit = "kPa"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_202A"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_39c0"
+  type = "uds22"
+  did = "39C0"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+
+[[signal]]
+name = "did_39c1"
+label = "Boost target"
+short = "BOOST TGT"
+meaning = "Boost the ECU wants"
+unit = "kPa"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_39c1"
+  type = "uds22"
+  did = "39C1"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+transform = "gauge_pressure"
+reference = "baro_pressure"
+scale = [-100, 120]
+centre = 0
+
+[[signal]]
+name = "did_3d73"
+label = "Main coolant pump"
+short = "WATER PUMP"
+meaning = "Off while warming up, on once hot"
+unit = "enum"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_3d73"
+  type = "uds22"
+  did = "3D73"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+[signal.display]
+transform = "enum"
+states = { "0" = "Off", "133" = "On" }
+gauge_states = { "0" = "Off", "133" = "On" }
+
+[[signal]]
+name = "did_40db"
+label = "Low-side fuel sensor voltage"
+short = "LP FUEL V"
+meaning = "Rises about 0.4 V per bar"
+unit = "V"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_40db"
+  type = "uds22"
+  did = "40DB"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/1000"
+  preferred = true
+[signal.display]
+decimals = 2
+scale = [0, 5]
+
+[[signal]]
+name = "did_4190"
+label = "Air used since start"
+short = "AIR USED"
+meaning = "Reads up to 327 g, about a minute after a start"
+unit = "g"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 327.665]
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_4190"
+  type = "uds22"
+  did = "4190"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 330]
+
+[[signal]]
+name = "did_421c"
+label = "Intercooler pump"
+short = "IC PUMP"
+meaning = "10 at rest, 95 once charge air is hot"
+unit = "%"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_421c"
+  type = "uds22"
+  did = "421C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+scale = [0, 100]
+
+[[signal]]
+name = "did_425c"
+label = "Exhaust flap B1 activation"
+short = "DID_425C"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_425c"
+  type = "uds22"
+  did = "425C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_425d"
+label = "Exhaust flap B2 activation"
+short = "DID_425D"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_425d"
+  type = "uds22"
+  did = "425D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_425e"
+label = "No-leak count"
+short = "DID_425E"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_425e"
+  type = "uds22"
+  did = "425E"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4264"
+label = "Very-small-leak count"
+short = "DID_4264"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_4264"
+  type = "uds22"
+  did = "4264"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4267_raw_1"
+label = "Direct injection count, high half"
+short = "DID_4267_R"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_engine_4267"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4267"
+raw_part = 0
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4267_part1"
+  type = "uds22"
+  did = "4267"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4267_raw_2"
+label = "Direct injection count, low half"
+short = "DID_4267_R"
+unit = "raw"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_engine_4267"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4267"
+raw_part = 1
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4267_part2"
+  type = "uds22"
+  did = "4267"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4268_raw_1"
+label = "MPI ignition counter raw bytes 1-2"
+short = "DID_4268_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4268"
+raw_part = 0
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4268_part1"
+  type = "uds22"
+  did = "4268"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4268_raw_2"
+label = "MPI ignition counter raw bytes 3-4"
+short = "DID_4268_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4268"
+raw_part = 1
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4268_part2"
+  type = "uds22"
+  did = "4268"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4270"
+label = "Piston cooling jet pressure switch"
+short = "DID_4270"
+unit = "raw"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_4270"
+  type = "uds22"
+  did = "4270"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "did_4272_raw_1"
+label = "Secondary air phase average raw bytes 1-2"
+short = "DID_4272_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4272"
+raw_part = 0
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4272_part1"
+  type = "uds22"
+  did = "4272"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4272_raw_2"
+label = "Secondary air phase average raw bytes 3-4"
+short = "DID_4272_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4272"
+raw_part = 1
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4272_part2"
+  type = "uds22"
+  did = "4272"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4273_raw_1"
+label = "Secondary air calculated raw bytes 1-2"
+short = "DID_4273_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4273"
+raw_part = 0
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4273_part1"
+  type = "uds22"
+  did = "4273"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_4273_raw_2"
+label = "Secondary air calculated raw bytes 3-4"
+short = "DID_4273_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:4273"
+raw_part = 1
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_4273_part2"
+  type = "uds22"
+  did = "4273"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_437c"
+label = "Engine torque"
+short = "TORQUE"
+meaning = "ECU estimate. Negative when the engine is braking."
+unit = "Nm"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_437c"
+  type = "uds22"
+  did = "437C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/10"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [-100, 600]
+centre = 0
+
+[[signal]]
+name = "did_437d"
+label = "Idle control torque"
+short = "IDLE TQ"
+meaning = "Correction to hold idle speed"
+unit = "Nm"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_437d"
+  type = "uds22"
+  did = "437D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/10"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [-20, 20]
+centre = 0
+
+[[signal]]
+name = "did_4380"
+label = "Driver requested torque"
+short = "DID_4380"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_4380"
+  type = "uds22"
+  did = "4380"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_468d"
+label = "Exhaust before catalyst, bank 2"
+short = "EGT B2"
+meaning = "Probably an ECU estimate, not a sensor"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "LIKELY"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_468d"
+  type = "uds22"
+  did = "468D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 1000]
+
+[[signal]]
+name = "did_511e"
+label = "Unweighted EVAP diagnosis count"
+short = "DID_511E"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_511e"
+  type = "uds22"
+  did = "511E"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_511f"
+label = "Weighted EVAP diagnosis count"
+short = "DID_511F"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_511f"
+  type = "uds22"
+  did = "511F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_5122"
+label = "Tank leak test, outside temp"
+short = "EVAP TEMP"
+meaning = "Outside temperature at the last fuel tank leak test"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_5122"
+  type = "uds22"
+  did = "5122"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "((A*256+B)-65536*(A>=128))/100"
+  valid_if = "A*256+B != 60736"
+  preferred = true
+[signal.display]
+scale = [-40, 60]
+
+[[signal]]
+name = "did_51d8"
+label = "Fuel in tank"
+short = "TANK L"
+meaning = "Saved by the leak test, so it updates late"
+unit = "L"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_51d8"
+  type = "uds22"
+  did = "51D8"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 75]
+
+[[signal]]
+name = "did_5876"
+label = "FSI adaptation"
+short = "DID_5876"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_5876"
+  type = "uds22"
+  did = "5876"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_5878"
+label = "MPI adaptation"
+short = "DID_5878"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_5878"
+  type = "uds22"
+  did = "5878"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_588b"
+label = "IAT torque limit factor"
+short = "DID_588B"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_588b"
+  type = "uds22"
+  did = "588B"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_588d"
+label = "Intake temp power correction"
+short = "IAT CORR"
+meaning = "Over 100 with cool intake air, under with hot"
+unit = "%"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_588d"
+  type = "uds22"
+  did = "588D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+decimals = 1
+scale = [80, 120]
+centre = 100
+
+[[signal]]
+name = "did_588f"
+label = "MPI portion"
+short = "DID_588F"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_588f"
+  type = "uds22"
+  did = "588F"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_58df"
+label = "Manifold pressure, absolute (copy)"
+short = "DID_58DF"
+unit = "kPa"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_202A"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_58df"
+  type = "uds22"
+  did = "58DF"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+
+[[signal]]
+name = "did_f406"
+label = "Short-term fuel trim, bank 1 (copy)"
+short = "DID_F406"
+unit = "%"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_06"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f406"
+  type = "uds22"
+  did = "F406"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[[signal]]
+name = "did_f407"
+label = "Long-term fuel trim, bank 1 (copy)"
+short = "DID_F407"
+unit = "%"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_07"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f407"
+  type = "uds22"
+  did = "F407"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[[signal]]
+name = "did_f408"
+label = "Short-term fuel trim, bank 2 (copy)"
+short = "DID_F408"
+unit = "%"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_08"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f408"
+  type = "uds22"
+  did = "F408"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[[signal]]
+name = "did_f409"
+label = "Long-term fuel trim, bank 2 (copy)"
+short = "DID_F409"
+unit = "%"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_09"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f409"
+  type = "uds22"
+  did = "F409"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A-128)*100/128"
+  preferred = true
+
+[[signal]]
+name = "did_f42e"
+label = "Evaporative purge command"
+short = "DID_F42E"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f42e"
+  type = "uds22"
+  did = "F42E"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "did_f42f"
+label = "Fuel level (copy)"
+short = "DID_F42F"
+unit = "%"
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_2F"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f42f"
+  type = "uds22"
+  did = "F42F"
+  width = 1
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*100/255"
+  preferred = true
+
+[[signal]]
+name = "did_f43c"
+label = "Catalyst temperature, bank 1 (copy)"
+short = "DID_F43C"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_3C"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f43c"
+  type = "uds22"
+  did = "F43C"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10-40"
+  preferred = true
+
+[[signal]]
+name = "did_f43d"
+label = "Catalyst temperature, bank 2 (copy)"
+short = "DID_F43D"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_3D"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_f43d"
+  type = "uds22"
+  did = "F43D"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10-40"
+  preferred = true
+
+[[signal]]
+name = "did_f46f_raw_1"
+label = "Supercharger inlet pressure (copy)"
+short = "DID_F46F_R"
+unit = "kPa"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_6F_a"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F46F"
+raw_part = 0
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_f46f_part1"
+  type = "uds22"
+  did = "F46F"
+  width = 3
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)-256"
+  preferred = true
+
+[[signal]]
+name = "did_f46f_raw_2"
+label = "Inlet pressure record raw bytes 3-3"
+short = "DID_F46F_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F46F"
+raw_part = 1
+raw_parts = 2
+  [[signal.method]]
+  id = "uds22_engine_f46f_part2"
+  type = "uds22"
+  did = "F46F"
+  width = 3
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "did_f470_raw_1"
+label = "Pressure control record raw bytes 1-2"
+short = "DID_F470_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F470"
+raw_part = 0
+raw_parts = 5
+  [[signal.method]]
+  id = "uds22_engine_f470_part1"
+  type = "uds22"
+  did = "F470"
+  width = 10
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_f470_raw_2"
+label = "Boost pressure A, first part"
+short = "DID_F470_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_70_act"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F470"
+raw_part = 1
+raw_parts = 5
+  [[signal.method]]
+  id = "uds22_engine_f470_part2"
+  type = "uds22"
+  did = "F470"
+  width = 10
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_f470_raw_3"
+label = "Boost pressure A, second part"
+short = "DID_F470_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_70_act"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F470"
+raw_part = 2
+raw_parts = 5
+  [[signal.method]]
+  id = "uds22_engine_f470_part3"
+  type = "uds22"
+  did = "F470"
+  width = 10
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 4
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_f470_raw_4"
+label = "Boost pressure B, first part"
+short = "DID_F470_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_70_act"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F470"
+raw_part = 3
+raw_parts = 5
+  [[signal.method]]
+  id = "uds22_engine_f470_part4"
+  type = "uds22"
+  did = "F470"
+  width = 10
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 6
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_f470_raw_5"
+label = "Boost pressure B, second part"
+short = "DID_F470_R"
+unit = "raw"
+category = "misc"
+family = "misc"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_70_act"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F470"
+raw_part = 4
+raw_parts = 5
+  [[signal.method]]
+  id = "uds22_engine_f470_part5"
+  type = "uds22"
+  did = "F470"
+  width = 10
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 8
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "did_f477_raw_1"
+label = "Charge air temperature, bank 1 (copy)"
+short = "DID_F477_R"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_77_b1s1"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F477"
+raw_part = 0
+raw_parts = 3
+  [[signal.method]]
+  id = "uds22_engine_f477_part1"
+  type = "uds22"
+  did = "F477"
+  width = 5
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)-1320"
+  preferred = true
+
+[[signal]]
+name = "did_f477_raw_2"
+label = "Charge air temperature, bank 2 (copy)"
+short = "DID_F477_R"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_77_b2s1"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F477"
+raw_part = 1
+raw_parts = 3
+  [[signal.method]]
+  id = "uds22_engine_f477_part2"
+  type = "uds22"
+  did = "F477"
+  width = 5
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 2
+  decode = "(A*256+B)-40"
+  preferred = true
+
+[[signal]]
+name = "did_f477_raw_3"
+label = "Charge-air temperature record raw bytes 5-5"
+short = "DID_F477_R"
+unit = "raw"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+raw_group = "7E0/7E8:F477"
+raw_part = 2
+raw_parts = 3
+  [[signal.method]]
+  id = "uds22_engine_f477_part3"
+  type = "uds22"
+  did = "F477"
+  width = 5
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 4
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "transmission_module_temp"
+label = "Transmission module temperature"
+short = "TRANSMISSI"
+unit = "degC"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+range = [-40, 215]
+  [[signal.method]]
+  id = "uds22_transmission_0301"
+  type = "uds22"
+  did = "0301"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A-40"
+  preferred = true
+[signal.display]
+label = "Transmission module temperature"
+scale = [-40, 215]
+
+[[signal]]
+name = "tcu_did_2002"
+label = "Unknown transmission signal"
+short = "TCU_DID_20"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "UNKNOWN"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2002"
+  type = "uds22"
+  did = "2002"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_2102"
+label = "Gearbox input speed"
+short = "INPUT RPM"
+meaning = "After the torque converter"
+unit = "rpm"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2102"
+  type = "uds22"
+  did = "2102"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/4"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 7000]
+
+[[signal]]
+name = "tcu_did_2103"
+label = "Gearbox output speed"
+short = "OUTPUT RPM"
+meaning = "Follows road speed"
+unit = "rpm"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2103"
+  type = "uds22"
+  did = "2103"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/4"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 7000]
+
+[[signal]]
+name = "atf_temp"
+label = "ATF temperature"
+short = "ATF_TEMP"
+unit = "degC"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+range = [-40, 215]
+  [[signal.method]]
+  id = "uds22_transmission_2104"
+  type = "uds22"
+  did = "2104"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A-40"
+  preferred = true
+[signal.display]
+label = "ATF temperature"
+scale = [-40, 215]
+
+[[signal]]
+name = "tcu_did_2106"
+label = "Transmission vehicle speed"
+short = "TCU_DID_21"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2106"
+  type = "uds22"
+  did = "2106"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A*256+B"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_210f"
+label = "Gear, from the gearbox (copy)"
+short = "TCU_DID_21"
+unit = "enum"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "uds22_210F"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_210f"
+  type = "uds22"
+  did = "210F"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_2117"
+label = "Overtemperature protection"
+short = "TCU_DID_21"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2117"
+  type = "uds22"
+  did = "2117"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_2131"
+label = "Converter slip"
+short = "SLIP"
+meaning = "Engine speed minus gearbox input speed"
+unit = "rpm"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2131"
+  type = "uds22"
+  did = "2131"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)-65536*(A>=128)"
+  preferred = true
+[signal.display]
+scale = [-500, 2500]
+centre = 0
+
+[[signal]]
+name = "tcu_did_218d"
+label = "Single gear display state"
+short = "TCU_DID_21"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_218d"
+  type = "uds22"
+  did = "218D"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_2b1b"
+label = "Wheel speed 1"
+short = "WHEEL 1"
+meaning = "Which wheel is not known yet"
+unit = "km/h"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2b1b"
+  type = "uds22"
+  did = "2B1B"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 240]
+
+[[signal]]
+name = "tcu_did_2b1c"
+label = "Wheel speed 2"
+short = "WHEEL 2"
+meaning = "Which wheel is not known yet"
+unit = "km/h"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2b1c"
+  type = "uds22"
+  did = "2B1C"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 240]
+
+[[signal]]
+name = "tcu_did_2b1d"
+label = "Wheel speed 3"
+short = "WHEEL 3"
+meaning = "Which wheel is not known yet"
+unit = "km/h"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2b1d"
+  type = "uds22"
+  did = "2B1D"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 240]
+
+[[signal]]
+name = "tcu_did_2b1e"
+label = "Wheel speed 4"
+short = "WHEEL 4"
+meaning = "Which wheel is not known yet"
+unit = "km/h"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "MEDIUM"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_2b1e"
+  type = "uds22"
+  did = "2B1E"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/10"
+  preferred = true
+[signal.display]
+scale = [0, 240]
+
+[[signal]]
+name = "tcu_did_7084"
+label = "Clutch A pressure correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7084"
+  type = "uds22"
+  did = "7084"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7085"
+label = "Clutch A pressure adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7085"
+  type = "uds22"
+  did = "7085"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7086"
+label = "Clutch A fast-fill correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7086"
+  type = "uds22"
+  did = "7086"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7087"
+label = "Clutch A fast-fill adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7087"
+  type = "uds22"
+  did = "7087"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7088"
+label = "Clutch B pressure correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7088"
+  type = "uds22"
+  did = "7088"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7089"
+label = "Clutch B pressure adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7089"
+  type = "uds22"
+  did = "7089"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_708a"
+label = "Clutch B fast-fill correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_708a"
+  type = "uds22"
+  did = "708A"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_708b"
+label = "Clutch B fast-fill adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_708b"
+  type = "uds22"
+  did = "708B"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_708c"
+label = "Clutch C pressure correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_708c"
+  type = "uds22"
+  did = "708C"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_708d"
+label = "Clutch C pressure adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_708d"
+  type = "uds22"
+  did = "708D"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_708e"
+label = "Clutch C fast-fill correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_708e"
+  type = "uds22"
+  did = "708E"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_708f"
+label = "Clutch C fast-fill adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_708f"
+  type = "uds22"
+  did = "708F"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7090"
+label = "Clutch D pressure correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7090"
+  type = "uds22"
+  did = "7090"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7091"
+label = "Clutch D pressure adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7091"
+  type = "uds22"
+  did = "7091"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7092"
+label = "Clutch D fast-fill correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7092"
+  type = "uds22"
+  did = "7092"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7093"
+label = "Clutch D fast-fill adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7093"
+  type = "uds22"
+  did = "7093"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7094"
+label = "Clutch E pressure correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7094"
+  type = "uds22"
+  did = "7094"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7095"
+label = "Clutch E pressure adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7095"
+  type = "uds22"
+  did = "7095"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7096"
+label = "Clutch E fast-fill correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7096"
+  type = "uds22"
+  did = "7096"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7097"
+label = "Clutch E fast-fill adaptation count"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7097"
+  type = "uds22"
+  did = "7097"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_7099"
+label = "Clutch adaptation counter AB"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_7099"
+  type = "uds22"
+  did = "7099"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_709a"
+label = "Park decoupling pressure correction"
+short = "TCU_DID_70"
+unit = "raw"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "UNKNOWN"
+identity_status = "CANDIDATE"
+supported = true
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_709a"
+  type = "uds22"
+  did = "709A"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_f405"
+label = "Coolant temperature, from the gearbox (copy)"
+short = "TCU_DID_F4"
+unit = "degC"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_05"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_f405"
+  type = "uds22"
+  did = "F405"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A-40"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_f40c"
+label = "Engine speed, from the gearbox (copy)"
+short = "TCU_DID_F4"
+unit = "rpm"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_0C"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_f40c"
+  type = "uds22"
+  did = "F40C"
+  width = 2
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "(A*256+B)/4"
+  preferred = true
+
+[[signal]]
+name = "tcu_did_f40d"
+label = "Vehicle speed, from the gearbox (copy)"
+short = "TCU_DID_F4"
+unit = "km/h"
+category = "transmission"
+family = "transmission"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+redundant_with = "obd01_0D"
+tier = "BACKGROUND"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_transmission_f40d"
+  type = "uds22"
+  did = "F40D"
+  width = 1
+  tx = "7E1"
+  rx = "7E9"
+  session = "extended"
+  offset = 0
+  decode = "A"
+  preferred = true
+
+
+[[signal]]
+name = "charge_air_temp_b2s1"
+label = "Charge air cooler temperature B2S1"
+short = "CHG AIR B2"
+unit = "degC"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-40, 215]
+tier = "MEDIUM"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_77_b2s1"
+  type = "obd01"
+  pid = "77"
+  width = 5
+  offset = 3
+  valid_if = "A & 4"
+  decode = "A-40"
+  preferred = true
+[signal.display]
+label = "Charge air temp B2"
+scale = [0, 100]
+
+[[signal]]
+name = "lambda_b2s1"
+label = "Lambda, wide-range O2 bank 2 sensor 1"
+short = "LAM B2S1"
+unit = "lambda"
+category = "fueling"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0.5, 2.0]
+tier = "FAST"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_38_b2s1"
+  type = "obd01"
+  pid = "38"
+  width = 4
+  decode = "(A*256+B)*2/65536"
+  preferred = true
+[signal.display]
+label = "Lambda B2S1"
+scale = [0.7, 1.3]
+centre = 1.0
+
+[[signal]]
+name = "o2_b2s1_current"
+label = "O2 bank 2 sensor 1 pump current"
+short = "O2 B2 CUR"
+unit = "mA"
+category = "fueling"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [-128, 128]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "obd01_38_b2s1_cur"
+  type = "obd01"
+  pid = "38"
+  width = 4
+  offset = 2
+  decode = "(A*256+B)/256-128"
+  preferred = true
+[signal.display]
+label = "O2 B2S1 current"
+scale = [-2, 2]
+centre = 0
+
+[[signal]]
+name = "fan_1_activation"
+label = "Fan 1 activation"
+short = "FAN 1"
+unit = "%"
+category = "thermal"
+family = "thermal"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+range = [0, 100]
+tier = "SLOW"
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_2055_fan1"
+  type = "uds22"
+  did = "2055"
+  width = 2
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  decode = "(A*256+B)/100"
+  preferred = true
+[signal.display]
+label = "Fan 1 activation"
+scale = [0, 100]
+
+[[signal]]
+name = "di_count"
+label = "Direct injection count"
+short = "DI COUNT"
+meaning = "Three per engine turn"
+unit = ""
+category = "fuel"
+family = "fuel"
+capture = true
+kind = "measured"
+decode_status = "CONFIRMED"
+identity_status = "CONFIRMED"
+supported = true
+tier = "BACKGROUND"
+screen = "SLOW"
+extra = true
+provenance = "AudOBD A6 catalogue. See the method and separate decode and identity statuses."
+  [[signal.method]]
+  id = "uds22_engine_4267"
+  type = "uds22"
+  did = "4267"
+  width = 4
+  tx = "7E0"
+  rx = "7E8"
+  session = "extended"
+  offset = 0
+  decode = "A*16777216+B*65536+C*256+D"
+  preferred = true
+[signal.display]
+decimals = 0
+scale = [0, 10000000]

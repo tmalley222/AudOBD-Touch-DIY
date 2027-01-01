@@ -1,0 +1,283 @@
+[
+  {
+    "key": "rotationA",
+    "min": 0,
+    "max": 3,
+    "default": 2,
+    "choices": [
+      "0\u00b0",
+      "90\u00b0",
+      "180\u00b0 \u00b7 default",
+      "270\u00b0"
+    ]
+  },
+  {
+    "key": "displayA",
+    "min": 0,
+    "max": 6,
+    "default": 0,
+    "choices": [
+      "Live readings",
+      "Clock",
+      "Audi rings",
+      "S badge",
+      "quattro",
+      "Blank",
+      "Checks"
+    ]
+  },
+  {
+    "key": "rotationB",
+    "min": 0,
+    "max": 3,
+    "default": 2,
+    "choices": [
+      "0\u00b0",
+      "90\u00b0",
+      "180\u00b0 \u00b7 default",
+      "270\u00b0"
+    ]
+  },
+  {
+    "key": "displayB",
+    "min": 0,
+    "max": 6,
+    "default": 0,
+    "choices": [
+      "Live readings",
+      "Clock",
+      "Audi rings",
+      "S badge",
+      "quattro",
+      "Blank",
+      "Checks"
+    ]
+  },
+  {
+    "key": "burnIn",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "choices": [
+      "Off",
+      "On"
+    ]
+  },
+  {
+    "key": "bootA",
+    "min": 0,
+    "max": 35,
+    "default": 0,
+    "choices": null
+  },
+  {
+    "key": "bootB",
+    "min": 0,
+    "max": 35,
+    "default": 8,
+    "choices": null
+  },
+  {
+    "key": "bootSeconds",
+    "min": 1,
+    "max": 10,
+    "default": 5,
+    "choices": null
+  },
+  {
+    "key": "tempUnit",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "choices": [
+      "Celsius \u00b7 \u00b0C",
+      "Fahrenheit \u00b7 \u00b0F"
+    ]
+  },
+  {
+    "key": "pressureUnit",
+    "min": 0,
+    "max": 2,
+    "default": 0,
+    "choices": [
+      "kPa",
+      "psi",
+      "bar"
+    ]
+  },
+  {
+    "key": "speedUnit",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "choices": [
+      "km/h",
+      "mph"
+    ]
+  },
+  {
+    "key": "shiftOn",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "choices": [
+      "Off",
+      "On"
+    ]
+  },
+  {
+    "key": "shiftStyle",
+    "min": 0,
+    "max": 5,
+    "default": 1,
+    "choices": [
+      "Ladder",
+      "Ladder + flash",
+      "Flash",
+      "SHIFT word",
+      "Edge",
+      "Corner dot"
+    ]
+  },
+  {
+    "key": "shiftRpm",
+    "min": 3000,
+    "max": 7200,
+    "default": 6200,
+    "choices": null
+  },
+  {
+    "key": "alertsOn",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "choices": [
+      "Off",
+      "On"
+    ]
+  },
+  {
+    "key": "gaugeStates",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "choices": [
+      "Off",
+      "On"
+    ]
+  },
+  {
+    "key": "coolantWarn",
+    "min": 50,
+    "max": 150,
+    "default": 110,
+    "choices": null
+  },
+  {
+    "key": "coolantAlarm",
+    "min": 50,
+    "max": 150,
+    "default": 115,
+    "choices": null
+  },
+  {
+    "key": "iatWarn",
+    "min": 0,
+    "max": 150,
+    "default": 60,
+    "choices": null
+  },
+  {
+    "key": "iatAlarm",
+    "min": 0,
+    "max": 150,
+    "default": 75,
+    "choices": null
+  },
+  {
+    "key": "overWarn",
+    "min": 0,
+    "max": 120,
+    "default": 25,
+    "choices": null
+  },
+  {
+    "key": "overAlarm",
+    "min": 0,
+    "max": 120,
+    "default": 40,
+    "choices": null
+  },
+  {
+    "key": "voltsWarn",
+    "min": 80,
+    "max": 180,
+    "default": 132,
+    "choices": null
+  },
+  {
+    "key": "voltsLow",
+    "min": 80,
+    "max": 180,
+    "default": 124,
+    "choices": null
+  },
+  {
+    "key": "voltsHigh",
+    "min": 80,
+    "max": 180,
+    "default": 150,
+    "choices": null
+  },
+  {
+    "key": "clockHour",
+    "min": 0,
+    "max": 23,
+    "default": 12,
+    "choices": null
+  },
+  {
+    "key": "clockMinute",
+    "min": 0,
+    "max": 59,
+    "default": 0,
+    "choices": null
+  },
+  {
+    "key": "rotationC",
+    "min": 0,
+    "max": 3,
+    "default": 2,
+    "choices": [
+      "0\u00b0",
+      "90\u00b0",
+      "180\u00b0 \u00b7 default",
+      "270\u00b0"
+    ],
+    "triOnly": true
+  },
+  {
+    "key": "displayC",
+    "min": 0,
+    "max": 6,
+    "default": 0,
+    "choices": [
+      "Live readings",
+      "Clock",
+      "Audi rings",
+      "S badge",
+      "quattro",
+      "Blank",
+      "Checks"
+    ],
+    "triOnly": true
+  },
+  {
+    "key": "bootC",
+    "min": 0,
+    "max": 35,
+    "default": 35,
+    "choices": null,
+    "triOnly": true
+  }
+]

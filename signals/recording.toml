@@ -1,0 +1,93 @@
+# One row per ECU request, in milliseconds. Single is the fallback when
+# the adapter cannot combine several requests in one Bluetooth message.
+# The core goes in every grouped message. Faster screen or custom targets
+# can shorten these intervals. Requests that share a group share its pace.
+
+[[request]]
+name = "CORE"
+normal = 100
+demand = 40
+single = 100
+singleDemand = 40
+signals = ["engine_speed", "vehicle_speed", "pedal_d", "boost_actual_a", "ignition_timing", "lambda_b1s1"]
+
+[[request]]
+name = "FUEL"
+normal = 200
+demand = 110
+single = 500
+singleDemand = 130
+signals = ["load_calculated", "lambda_b2s1", "lambda_commanded", "fuel_rail_pressure", "throttle_position", "throttle_commanded"]
+
+[[request]]
+name = "KNOCK_A"
+normal = 1000
+demand = 190
+single = 2000
+singleDemand = 250
+signals = ["timing_retard_cyl1", "timing_retard_cyl2", "timing_retard_cyl3"]
+
+[[request]]
+name = "KNOCK_B"
+normal = 1000
+demand = 190
+single = 2000
+singleDemand = 250
+signals = ["timing_retard_cyl4", "timing_retard_cyl5", "timing_retard_cyl6"]
+
+[[request]]
+name = "TARGET"
+normal = 300
+demand = 170
+single = 800
+singleDemand = 300
+signals = ["rail_pressure_target", "gear_uds", "map_uds"]
+
+# Boost target (likely), engine torque and airflow share one engine request.
+[[request]]
+name = "POWER"
+normal = 800
+demand = 350
+single = 5000
+singleDemand = 1500
+signals = ["did_39c1", "did_437c", "did_2032"]
+
+[[request]]
+name = "THERMAL"
+normal = 1000
+demand = 1000
+single = 1000
+singleDemand = 1000
+signals = ["baro_pressure", "coolant_temp", "intake_air_temp_b1s1", "charge_air_temp_b1s1", "charge_air_temp_b2s1", "control_module_voltage"]
+
+[[request]]
+name = "TRIMS"
+normal = 330
+demand = 330
+single = 2000
+singleDemand = 2000
+signals = ["stft_b1", "stft_b2", "ltft_b1", "ltft_b2", "fuel_system_status", "ambient_temp"]
+
+[[request]]
+name = "OIL"
+normal = 2000
+demand = 5000
+single = 2000
+singleDemand = 5000
+signals = ["oil_temp"]
+
+[[request]]
+name = "GEARBOX"
+normal = 2500
+demand = 2500
+single = 5000
+singleDemand = 2500
+signals = ["atf_temp", "transmission_module_temp"]
+
+[[request]]
+name = "FANS"
+normal = 6000
+demand = 20000
+single = 12000
+singleDemand = 20000
+signals = ["fan_1_activation", "fan_2_activation"]

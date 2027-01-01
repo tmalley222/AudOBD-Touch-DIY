@@ -1,0 +1,2065 @@
+{
+  "catalogue_hash": 3192949914,
+  "signals": [
+    {
+      "name": "engine_speed",
+      "label": "Engine speed",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "0C"
+      },
+      "supported": true
+    },
+    {
+      "name": "vehicle_speed",
+      "label": "Speed",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "0D"
+      },
+      "supported": true
+    },
+    {
+      "name": "throttle_position",
+      "label": "Throttle position",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "11"
+      },
+      "supported": true
+    },
+    {
+      "name": "throttle_commanded",
+      "label": "Throttle target",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "4C"
+      },
+      "supported": true
+    },
+    {
+      "name": "throttle_relative",
+      "label": "Throttle opening",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "45"
+      },
+      "supported": true
+    },
+    {
+      "name": "throttle_position_b",
+      "label": "Throttle sensor 2",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "47"
+      },
+      "supported": true
+    },
+    {
+      "name": "pedal_d",
+      "label": "Gas pedal",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "49"
+      },
+      "supported": true
+    },
+    {
+      "name": "pedal_e",
+      "label": "Gas pedal (backup)",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "4A"
+      },
+      "supported": true
+    },
+    {
+      "name": "load_calculated",
+      "label": "Engine load",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "04"
+      },
+      "supported": true
+    },
+    {
+      "name": "load_absolute",
+      "label": "Air per stroke",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "43"
+      },
+      "supported": true
+    },
+    {
+      "name": "ignition_timing",
+      "label": "Ignition timing",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "0E"
+      },
+      "supported": true
+    },
+    {
+      "name": "lambda_commanded",
+      "label": "Lambda target",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "44"
+      },
+      "supported": true
+    },
+    {
+      "name": "lambda_b1s1",
+      "label": "Lambda",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "34"
+      },
+      "supported": true
+    },
+    {
+      "name": "o2_b1s1_current",
+      "label": "O2 sensor current",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "34"
+      },
+      "supported": true
+    },
+    {
+      "name": "lambda_o2s5",
+      "label": "Lambda, bank 2 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "38"
+      },
+      "supported": true
+    },
+    {
+      "name": "fuel_rail_pressure",
+      "label": "Fuel rail pressure",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "23"
+      },
+      "supported": true
+    },
+    {
+      "name": "boost_commanded_a",
+      "label": "Commanded boost pressure A",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "70"
+      },
+      "supported": false
+    },
+    {
+      "name": "boost_actual_a",
+      "label": "Boost",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "70"
+      },
+      "supported": true
+    },
+    {
+      "name": "charge_air_temp_b1s1",
+      "label": "Charge air temp",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "77"
+      },
+      "supported": true
+    },
+    {
+      "name": "intake_air_temp_b1s1",
+      "label": "Intake air temp",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "68"
+      },
+      "supported": true
+    },
+    {
+      "name": "compressor_inlet_pressure_a",
+      "label": "Supercharger inlet",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "6F"
+      },
+      "supported": true
+    },
+    {
+      "name": "coolant_temp",
+      "label": "Coolant temp",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "05"
+      },
+      "supported": true
+    },
+    {
+      "name": "ambient_temp",
+      "label": "Outside temp",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "46"
+      },
+      "supported": true
+    },
+    {
+      "name": "catalyst_temp_b1s1",
+      "label": "Catalyst temperature B1S1",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "3C"
+      },
+      "supported": true
+    },
+    {
+      "name": "catalyst_temp_b2s1",
+      "label": "Catalyst temperature B2S1",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "3D"
+      },
+      "supported": true
+    },
+    {
+      "name": "stft_b1",
+      "label": "Short fuel trim B1",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "06"
+      },
+      "supported": true
+    },
+    {
+      "name": "ltft_b1",
+      "label": "Long fuel trim B1",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "07"
+      },
+      "supported": true
+    },
+    {
+      "name": "stft_b2",
+      "label": "Short fuel trim B2",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "08"
+      },
+      "supported": true
+    },
+    {
+      "name": "ltft_b2",
+      "label": "Long fuel trim B2",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "09"
+      },
+      "supported": true
+    },
+    {
+      "name": "fuel_system_status",
+      "label": "Fuel control",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "03"
+      },
+      "supported": true
+    },
+    {
+      "name": "control_module_voltage",
+      "label": "Battery voltage",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "42"
+      },
+      "supported": true
+    },
+    {
+      "name": "baro_pressure",
+      "label": "Barometric pressure",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "33"
+      },
+      "supported": true
+    },
+    {
+      "name": "fuel_level",
+      "label": "Fuel level",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "2F"
+      },
+      "supported": true
+    },
+    {
+      "name": "run_time",
+      "label": "Engine run time",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "1F"
+      },
+      "supported": true
+    },
+    {
+      "name": "map_uds",
+      "label": "Manifold pressure, absolute",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "202A"
+      },
+      "supported": true
+    },
+    {
+      "name": "rail_pressure_target",
+      "label": "Fuel rail target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "293B"
+      },
+      "supported": true
+    },
+    {
+      "name": "oil_pressure_uds",
+      "label": "Engine drag torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "209C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_202C",
+      "label": "Coolant temperature (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "202C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_203E",
+      "label": "203E (engine-metal temperature?)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "203E"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2055",
+      "label": "Fan 1 activation (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2055"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2981",
+      "label": "Bypass flap target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2981"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2982",
+      "label": "Bypass flap",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2982"
+      },
+      "supported": true
+    },
+    {
+      "name": "gear_uds",
+      "label": "Gear",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "210F"
+      },
+      "supported": true
+    },
+    {
+      "name": "battery_voltage_uds",
+      "label": "Battery voltage",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2A07"
+      },
+      "supported": true
+    },
+    {
+      "name": "throttle_uds",
+      "label": "Throttle position (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F411"
+      },
+      "supported": true
+    },
+    {
+      "name": "timing_retard_cyl1",
+      "label": "Knock retard, cylinder 1",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "200A"
+      },
+      "supported": true
+    },
+    {
+      "name": "timing_retard_cyl2",
+      "label": "Knock retard, cylinder 2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "200B"
+      },
+      "supported": true
+    },
+    {
+      "name": "timing_retard_cyl3",
+      "label": "Knock retard, cylinder 3",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "200C"
+      },
+      "supported": true
+    },
+    {
+      "name": "timing_retard_cyl4",
+      "label": "Knock retard, cylinder 4",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "200D"
+      },
+      "supported": true
+    },
+    {
+      "name": "timing_retard_cyl5",
+      "label": "Knock retard, cylinder 5",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "200E"
+      },
+      "supported": true
+    },
+    {
+      "name": "timing_retard_cyl6",
+      "label": "Knock retard, cylinder 6",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "200F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2017",
+      "label": "A/C compressor torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2017"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_exhaust_target_b1",
+      "label": "Exhaust cam B1 target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2019"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_exhaust_actual_b1",
+      "label": "Exhaust cam B1 actual",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "201A"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_exhaust_target_b2",
+      "label": "Exhaust cam B2 target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "201B"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_exhaust_actual_b2",
+      "label": "Exhaust cam B2 actual",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "201C"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_intake_target_b1",
+      "label": "Intake cam B1 target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "201D"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_intake_actual_b1",
+      "label": "Intake cam B1 actual",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "201E"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_intake_target_b2",
+      "label": "Intake cam B2 target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "201F"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_intake_actual_b2",
+      "label": "Intake cam B2 actual",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2020"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_adaptation_b1",
+      "label": "Intake phase adaptation B1",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2021"
+      },
+      "supported": true
+    },
+    {
+      "name": "cam_adaptation_b2",
+      "label": "Intake phase adaptation B2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2022"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2025",
+      "label": "Low-side fuel pressure",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2025"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2027",
+      "label": "Fuel rail pressure (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2027"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2028",
+      "label": "Fuel pump activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2028"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2029",
+      "label": "Pressure before throttle",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2029"
+      },
+      "supported": true
+    },
+    {
+      "name": "oil_temp",
+      "label": "Engine oil temperature",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "202F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2032",
+      "label": "Airflow",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2032"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2037",
+      "label": "Air mass specified",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2037"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2050",
+      "label": "Generator load",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2050"
+      },
+      "supported": true
+    },
+    {
+      "name": "fan_2_activation",
+      "label": "Fan 2 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2056"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_206a",
+      "label": "Runner flap 1 position",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "206A"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_206c",
+      "label": "Runner flap 2 position",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "206C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2097",
+      "label": "Fuel per stroke",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2097"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_209b",
+      "label": "Accessory torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "209B"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20a0",
+      "label": "Clutch protection torque limit",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20A0"
+      },
+      "supported": true
+    },
+    {
+      "name": "oil_temp_calculated",
+      "label": "Calculated oil temperature",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20A1"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20a2",
+      "label": "Oil pump stage",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20A2"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20a3",
+      "label": "Oil pressure switches",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20A3"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20b2",
+      "label": "Runner closed offset voltage 1",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20B2"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20b4",
+      "label": "Runner closed offset voltage 2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20B4"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20bb",
+      "label": "Rail pressure control deviation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20BB"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_20ee",
+      "label": "Oil control short-trip test status",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "20EE"
+      },
+      "supported": true
+    },
+    {
+      "name": "misfire_cyl1",
+      "label": "Misfires, cylinder 1",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "291D"
+      },
+      "supported": true
+    },
+    {
+      "name": "misfire_cyl2",
+      "label": "Misfires, cylinder 2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "291E"
+      },
+      "supported": true
+    },
+    {
+      "name": "misfire_cyl3",
+      "label": "Misfires, cylinder 3",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "291F"
+      },
+      "supported": true
+    },
+    {
+      "name": "misfire_cyl4",
+      "label": "Misfires, cylinder 4",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2920"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2930",
+      "label": "Intake cam B1 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2930"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2932",
+      "label": "Low-side fuel target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2932"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2963",
+      "label": "High-pressure pump volume deviation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2963"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2964",
+      "label": "High-pressure pump injection volume",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2964"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_296f",
+      "label": "Exhaust before catalyst, bank 1",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "296F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_29c8",
+      "label": "Runner flap 1 sensor",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "29C8"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_29c9",
+      "label": "Runner flap 2 sensor",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "29C9"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_29d1",
+      "label": "Air per stroke",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "29D1"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_29d5",
+      "label": "Requested transmission torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "29D5"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_2a32",
+      "label": "Manifold pressure, absolute (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2A32"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_392a",
+      "label": "Engine temperature management sensor",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "392A"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3959",
+      "label": "Exhaust cam B1 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3959"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_395a",
+      "label": "Exhaust cam B2 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "395A"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_395b",
+      "label": "Intake cam B2 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "395B"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3960",
+      "label": "Knock sensor voltage cylinder 1",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3960"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3961",
+      "label": "Knock sensor voltage cylinder 2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3961"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3962",
+      "label": "Knock sensor voltage cylinder 3",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3962"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3963",
+      "label": "Knock sensor voltage cylinder 4",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3963"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3972",
+      "label": "Exhaust flap B1 state",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3972"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3974",
+      "label": "Runner flaps",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3974"
+      },
+      "supported": true
+    },
+    {
+      "name": "misfire_cyl5",
+      "label": "Misfires, cylinder 5",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "398A"
+      },
+      "supported": true
+    },
+    {
+      "name": "misfire_cyl6",
+      "label": "Misfires, cylinder 6",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "398B"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3996",
+      "label": "Mixture partial-load adaptation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3996"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3997",
+      "label": "Mixture idle adaptation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3997"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_39c0",
+      "label": "Manifold pressure, absolute (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "39C0"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_39c1",
+      "label": "Boost target",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "39C1"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_3d73",
+      "label": "Main coolant pump",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "3D73"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_40db",
+      "label": "Low-side fuel sensor voltage",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "40DB"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4190",
+      "label": "Air used since start",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4190"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_421c",
+      "label": "Intercooler pump",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "421C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_425c",
+      "label": "Exhaust flap B1 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "425C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_425d",
+      "label": "Exhaust flap B2 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "425D"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_425e",
+      "label": "No-leak count",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "425E"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4264",
+      "label": "Very-small-leak count",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4264"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4267_raw_1",
+      "label": "Direct injection count, high half",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4267"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4267_raw_2",
+      "label": "Direct injection count, low half",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4267"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4268_raw_1",
+      "label": "MPI ignition counter raw bytes 1-2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4268"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4268_raw_2",
+      "label": "MPI ignition counter raw bytes 3-4",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4268"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4270",
+      "label": "Piston cooling jet pressure switch",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4270"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4272_raw_1",
+      "label": "Secondary air phase average raw bytes 1-2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4272"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4272_raw_2",
+      "label": "Secondary air phase average raw bytes 3-4",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4272"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4273_raw_1",
+      "label": "Secondary air calculated raw bytes 1-2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4273"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4273_raw_2",
+      "label": "Secondary air calculated raw bytes 3-4",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4273"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_437c",
+      "label": "Engine torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "437C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_437d",
+      "label": "Idle control torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "437D"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_4380",
+      "label": "Driver requested torque",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4380"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_468d",
+      "label": "Exhaust before catalyst, bank 2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "468D"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_511e",
+      "label": "Unweighted EVAP diagnosis count",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "511E"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_511f",
+      "label": "Weighted EVAP diagnosis count",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "511F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_5122",
+      "label": "Tank leak test, outside temp",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "5122"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_51d8",
+      "label": "Fuel in tank",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "51D8"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_5876",
+      "label": "FSI adaptation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "5876"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_5878",
+      "label": "MPI adaptation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "5878"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_588b",
+      "label": "IAT torque limit factor",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "588B"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_588d",
+      "label": "Intake temp power correction",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "588D"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_588f",
+      "label": "MPI portion",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "588F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_58df",
+      "label": "Manifold pressure, absolute (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "58DF"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f406",
+      "label": "Short-term fuel trim, bank 1 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F406"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f407",
+      "label": "Long-term fuel trim, bank 1 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F407"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f408",
+      "label": "Short-term fuel trim, bank 2 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F408"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f409",
+      "label": "Long-term fuel trim, bank 2 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F409"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f42e",
+      "label": "Evaporative purge command",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F42E"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f42f",
+      "label": "Fuel level (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F42F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f43c",
+      "label": "Catalyst temperature, bank 1 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F43C"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f43d",
+      "label": "Catalyst temperature, bank 2 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F43D"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f46f_raw_1",
+      "label": "Supercharger inlet pressure (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F46F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f46f_raw_2",
+      "label": "Inlet pressure record raw bytes 3-3",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F46F"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f470_raw_1",
+      "label": "Pressure control record raw bytes 1-2",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F470"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f470_raw_2",
+      "label": "Boost pressure A, first part",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F470"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f470_raw_3",
+      "label": "Boost pressure A, second part",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F470"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f470_raw_4",
+      "label": "Boost pressure B, first part",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F470"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f470_raw_5",
+      "label": "Boost pressure B, second part",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F470"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f477_raw_1",
+      "label": "Charge air temperature, bank 1 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F477"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f477_raw_2",
+      "label": "Charge air temperature, bank 2 (copy)",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F477"
+      },
+      "supported": true
+    },
+    {
+      "name": "did_f477_raw_3",
+      "label": "Charge-air temperature record raw bytes 5-5",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "F477"
+      },
+      "supported": true
+    },
+    {
+      "name": "transmission_module_temp",
+      "label": "Transmission module temperature",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "0301"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2002",
+      "label": "Unknown transmission signal",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2002"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2102",
+      "label": "Gearbox input speed",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2102"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2103",
+      "label": "Gearbox output speed",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2103"
+      },
+      "supported": true
+    },
+    {
+      "name": "atf_temp",
+      "label": "ATF temperature",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2104"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2106",
+      "label": "Transmission vehicle speed",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2106"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_210f",
+      "label": "Gear, from the gearbox (copy)",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "210F"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2117",
+      "label": "Overtemperature protection",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2117"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2131",
+      "label": "Converter slip",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2131"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_218d",
+      "label": "Single gear display state",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "218D"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2b1b",
+      "label": "Wheel speed 1",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2B1B"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2b1c",
+      "label": "Wheel speed 2",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2B1C"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2b1d",
+      "label": "Wheel speed 3",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2B1D"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_2b1e",
+      "label": "Wheel speed 4",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "2B1E"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7084",
+      "label": "Clutch A pressure correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7084"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7085",
+      "label": "Clutch A pressure adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7085"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7086",
+      "label": "Clutch A fast-fill correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7086"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7087",
+      "label": "Clutch A fast-fill adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7087"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7088",
+      "label": "Clutch B pressure correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7088"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7089",
+      "label": "Clutch B pressure adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7089"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_708a",
+      "label": "Clutch B fast-fill correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "708A"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_708b",
+      "label": "Clutch B fast-fill adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "708B"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_708c",
+      "label": "Clutch C pressure correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "708C"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_708d",
+      "label": "Clutch C pressure adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "708D"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_708e",
+      "label": "Clutch C fast-fill correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "708E"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_708f",
+      "label": "Clutch C fast-fill adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "708F"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7090",
+      "label": "Clutch D pressure correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7090"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7091",
+      "label": "Clutch D pressure adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7091"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7092",
+      "label": "Clutch D fast-fill correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7092"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7093",
+      "label": "Clutch D fast-fill adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7093"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7094",
+      "label": "Clutch E pressure correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7094"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7095",
+      "label": "Clutch E pressure adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7095"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7096",
+      "label": "Clutch E fast-fill correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7096"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7097",
+      "label": "Clutch E fast-fill adaptation count",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7097"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_7099",
+      "label": "Clutch adaptation counter AB",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "7099"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_709a",
+      "label": "Park decoupling pressure correction",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "709A"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_f405",
+      "label": "Coolant temperature, from the gearbox (copy)",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "F405"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_f40c",
+      "label": "Engine speed, from the gearbox (copy)",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "F40C"
+      },
+      "supported": true
+    },
+    {
+      "name": "tcu_did_f40d",
+      "label": "Vehicle speed, from the gearbox (copy)",
+      "method": {
+        "tx": "7E1",
+        "type": "uds22",
+        "key": "F40D"
+      },
+      "supported": true
+    },
+    {
+      "name": "charge_air_temp_b2s1",
+      "label": "Charge air temp B2",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "77"
+      },
+      "supported": true
+    },
+    {
+      "name": "lambda_b2s1",
+      "label": "Lambda B2S1",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "38"
+      },
+      "supported": true
+    },
+    {
+      "name": "o2_b2s1_current",
+      "label": "O2 B2S1 current",
+      "method": {
+        "tx": "7E0",
+        "type": "obd01",
+        "key": "38"
+      },
+      "supported": true
+    },
+    {
+      "name": "fan_1_activation",
+      "label": "Fan 1 activation",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "2055"
+      },
+      "supported": true
+    },
+    {
+      "name": "di_count",
+      "label": "Direct injection count",
+      "method": {
+        "tx": "7E0",
+        "type": "uds22",
+        "key": "4267"
+      },
+      "supported": true
+    }
+  ]
+}

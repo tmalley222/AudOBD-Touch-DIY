@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+/app export-ignore
+/ios export-ignore
+/tests/swift export-ignore

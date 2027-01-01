@@ -1,0 +1,61 @@
+# Capture profiles prioritize six eligible signal values. The observed
+# six-value batches establish transaction grouping, not a universal adapter
+# ceiling or simultaneous internal ECU sampling. Mixed OBD/UDS profiles
+# use separate requests. Selecting a screen layout does not change capture.
+# Generated schedules expose the actual rounded request periods and rates.
+
+[[preset]]
+name = "pull"
+label = "Pull"
+description = "Compare boost, timing and mixture under changing load."
+signals = ["engine_speed", "boost_actual_a", "ignition_timing",
+           "lambda_b1s1", "lambda_commanded", "pedal_d"]
+
+[[preset]]
+name = "mixture"
+label = "Mixture"
+description = "Compare measured and requested lambda with fuel trims."
+signals = ["lambda_b1s1", "lambda_commanded", "stft_b1", "ltft_b1",
+           "fuel_system_status", "load_calculated"]
+
+[[preset]]
+name = "banks"
+label = "Bank 1 vs bank 2"
+description = "Compare corrections between banks."
+signals = ["stft_b1", "ltft_b1", "stft_b2", "ltft_b2",
+           "load_absolute", "engine_speed"]
+
+[[preset]]
+name = "fuel_delivery"
+label = "Fuel delivery"
+description = "Compare rail pressure with its target."
+signals = ["fuel_rail_pressure", "rail_pressure_target", "engine_speed",
+           "load_absolute", "boost_actual_a", "lambda_b1s1"]
+
+[[preset]]
+name = "charge_air"
+label = "Charge air and heat soak"
+description = "Compare inlet and charge temperatures with speed."
+signals = ["charge_air_temp_b1s1", "intake_air_temp_b1s1", "ambient_temp",
+           "boost_actual_a", "vehicle_speed", "coolant_temp"]
+
+[[preset]]
+name = "pedal_vs_plate"
+label = "Pedal vs plate"
+description = "Compare pedal position with throttle response."
+signals = ["pedal_d", "throttle_position", "throttle_commanded",
+           "boost_actual_a", "engine_speed", "vehicle_speed"]
+
+[[preset]]
+name = "timing"
+label = "Timing"
+description = "Watch changes in ignition timing."
+signals = ["ignition_timing", "load_absolute", "charge_air_temp_b1s1",
+           "engine_speed", "boost_actual_a", "lambda_b1s1"]
+
+[[preset]]
+name = "vitals"
+label = "Vitals"
+description = "Keep an eye on temperatures and supply voltage."
+signals = ["coolant_temp", "control_module_voltage", "boost_actual_a",
+           "vehicle_speed", "engine_speed", "fuel_level"]

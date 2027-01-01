@@ -4,30 +4,29 @@
 
 ## Download AudOBD Flasher
 
-| Download | Open after extracting the ZIP |
+| Download | Install |
 | --- | --- |
-| **[↓ Windows 11 · x64](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Windows-x64.zip)** | `AudOBD-Flasher.cmd` |
-| **[↓ macOS 14+ · Intel or Apple silicon](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Mac.zip)** | `AudOBD-Flasher.command` |
+| **[Windows 11 · x64](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-0.2.0/AudOBD-Flasher-Windows-x64.msi)** | Open the installer, choose **Install** and open AudOBD Flasher from Start. |
+| **[Mac · macOS 14 or later](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-0.2.0/AudOBD-Flasher-Mac.dmg)** | Open the disk image, drag **AudOBD Flasher** to **Applications**, then open it there. |
 
-### Open Flasher
+The Mac app supports Intel and Apple silicon. Windows requires an Intel or AMD 64-bit PC. These builds have no verified publisher signature. macOS may block the app because it hasn’t been notarized. [Check your download](release.md) if your computer warns you.
 
-**Leave the display unplugged.** Use a spare **4 MB ELEGOO E32R28T** and a USB data cable. You need an internet connection for the first build.
+### Set up the app
 
-- **Windows 11 on Intel or AMD** — Right-click the ZIP, choose **Extract All** and open the extracted folder. Double-click **AudOBD-Flasher.cmd**. Keep the command window open. You can use a standard Windows account.
-- **Mac** — Double-click the ZIP in Finder, open the extracted folder and double-click **AudOBD-Flasher.command**. Terminal opens to show progress.
-
-The first launch downloads about 600 MB of tools and can take several minutes. Flasher checks the project and builds the firmware on your computer. **Build complete** means the software is ready. The display is unchanged. Choose **No** on Windows or **Cancel** on Mac to stop here.
+1. Leave the display unplugged and open **AudOBD Flasher**. Choose **Start setup**. Flasher downloads and verifies about 600 MB of tools on the first run. Allow several minutes and at least 3 GB of free disk space.
+2. Wait for **Build complete** and **Connect your display**. You can select **Cancel** and close Flasher here. Nothing has been written.
+3. Before connecting, read the [recovery guide](recovery.md). Use a spare **4 MB ELEGOO E32R28T** with no software you need to keep. Physical installation and recovery still need testing.
 
 ### Install over USB
 
-1. Read [recovery](recovery.md). Installation replaces the program, bootloader and partition metadata **without a backup**. Physical installation and recovery still need testing. Keep boards with valuable software or unknown security settings disconnected.
-2. Check the board marking, close serial tools and unplug other USB serial adapters. When Flasher asks, connect the spare display directly to your computer. Choose **Yes** at **Find display?** on Windows or **Find display** on Mac.
-3. Flasher looks for one new CH340 serial port. That identifies the USB adapter only. Check the board, port and firmware version. Stop if any detail is wrong.
-4. Only when you are ready to overwrite that display, choose **Yes** at **Install?** on Windows or **Install** on Mac. Keep USB connected and your computer awake until **Upload complete**. Wait for restart, then [check touch and Simulation](assembly.md).
+1. Check the model printed on the board, close serial tools and disconnect other USB serial adapters. Connect the display directly with a USB-C data cable and click **Find display**.
+2. Review the port and version. Flasher checks for one new CH340 USB adapter. This alone cannot identify the display. If anything looks wrong, cancel.
+3. Installation replaces the existing program, bootloader and partition metadata **without a backup**. Only confirm the checkbox and click **Install** if you are ready to overwrite this board.
+4. Keep your computer awake and USB connected until **Upload complete**. Wait for restart and [check the touchscreen in Simulation](assembly.md).
 
 ### Build without a display
 
-Open a terminal in the extracted folder containing `README.md`. These commands also work in a clone or GitHub’s **Code → Download ZIP**. Omit `--build-only` to start guided setup.
+The app lets you stop after the build. If you prefer the command line, open a terminal in a clone of this repository or in the extracted GitHub source ZIP. Omit `--build-only` to start guided setup.
 
 **Windows PowerShell**
 
@@ -45,9 +44,13 @@ bash tools/flash_mac.sh --build-only
 
 The [Windows](../tools/flash_windows.cmd) and [Mac](../tools/flash_mac.sh) launchers download a private copy of [Python 3.12](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215). The [Windows tool list](../tools/flasher_windows.toml) and [Mac tool list](../tools/flasher.toml) pin Arduino CLI 1.6.1, its built-in tools and the classic ESP32 components of core 3.3.11. Flasher checks SHA-256 before unpacking each download. Other Arduino projects keep their settings.
 
-Build output stays in `build/touch/` inside the extracted project. Flasher caches tools in `%LOCALAPPDATA%\AudOBD` on Windows and `~/Library/Caches/AudOBDFlasher` on Mac. To reset the tools, close Flasher and remove only its cached tool folders. Keep any backups.
+The apps build in a temporary working folder and remove it when setup ends. A command-line build keeps its output in `build/touch/`. Flasher caches tools in `%LOCALAPPDATA%\AudOBD` on Windows and `~/Library/Caches/AudOBDFlasher` on Mac. To reset the tools, close Flasher and remove only its cached tool folders. Keep any backups.
 
 If a download stops, reopen Flasher to reuse completed packages. If your computer blocks a file, leave security protections on and [verify the download](release.md). See [troubleshooting](troubleshooting.md).
+
+### Removing Flasher
+
+On Mac, quit the app and move **AudOBD Flasher** from Applications to the Trash. On Windows, use **Settings → Apps → Installed apps → AudOBD Flasher → Uninstall**. The downloaded tools stay in the cache listed above until you remove them.
 
 ## Manual setup for developers
 

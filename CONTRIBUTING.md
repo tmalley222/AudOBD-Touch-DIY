@@ -18,6 +18,7 @@ Only submit work you have the right to share. By submitting a patch, you offer y
 | Touch sketch, board pins and vehicle polling | [Sketch](firmware/audobd/audobd.ino), [hardware](firmware/audobd/hardware.h), [OBD](firmware/audobd/obd.cpp) |
 | Touchscreen and CX setup | [Interface](firmware/audobd/touch_ui.cpp), [adapter picker](firmware/audobd/touch_adapter.inc), [host tests](tests/native) |
 | Channel definitions and generated files | [Signal inputs](signals), [generator](tools/gen.py), [settings contract](tools/settings_contract.py) |
+| Installer windows | [Mac app](tools/mac/Flasher.swift), [Windows app](tools/windows/Flasher.cs), [packaging](docs/release.md) |
 | USB installation | [Windows launcher](tools/flash_windows.cmd), [Mac launcher](tools/flash_mac.sh), [USB setup](tools/flasher.py), [Flasher tests](tests/test_flasher.py) |
 | Desktop and offline analysis | [Suite](suite/README.md), [Rust engine](suite/engine/src), [Mac UI](suite/macOS/Sources/Flasher) |
 | Separate card prototype | [Bench guide](experiments/card/README.md) |

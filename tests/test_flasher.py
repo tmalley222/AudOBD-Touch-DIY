@@ -1,6 +1,7 @@
 """The DIY USB flow is always simulated in tests. No device or network required."""
 from pathlib import Path
 import json
+import io
 import subprocess
 import tempfile
 import tomllib
@@ -122,6 +123,52 @@ class Setup(unittest.TestCase):
                                         "--port", PORT, "--input-dir", flasher.ROOT / "build/touch",
                                         "firmware/audobd"]])
 
+    def test_native_window_requires_fresh_approval_for_each_action(self):
+        for replies, expected in [("", 0), ("connect abc\n", 0), ("connect abc\nconnect abc\n", 0),
+                                  ("connect abc\nreview abc\n", 0), ("connect abc\nreview def\n", 1)]:
+            with self.subTest(replies=replies):
+                self.setUp()
+                events = io.StringIO()
+                window = flasher.AppChannel(io.StringIO(replies), events)
+
+                def command(cmd, **kwargs):
+                    if cmd[1:] == ["board", "list", "--json"]:
+                        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(next(self.scans)))
+                    self.assertEqual(cmd[1], "upload")
+                    self.uploads.append(cmd)
+
+                with patch.object(flasher, "window", window), \
+                     patch.object(flasher.secrets, "token_hex", side_effect=["abc", "def"]), \
+                     patch.object(flasher, "image_hashes", side_effect=self.hashes), \
+                     patch.object(subprocess, "run", side_effect=command):
+                    flasher.guide(["mock"], {})
+                self.assertEqual(len(self.uploads), expected)
+                payloads = [json.loads(s) for s in events.getvalue().splitlines()]
+                self.assertEqual(payloads[0], {"stage": "connect", "token": "abc"})
+                self.assertNotIn("serialNumber", events.getvalue())
+                if replies:
+                    self.assertEqual(payloads[1]["port"], PORT)
+                    self.assertEqual(payloads[1]["stage"], "review")
+                if expected:
+                    self.assertEqual([e["stage"] for e in payloads[-2:]], ["upload", "done"])
+
+    def test_only_reviewed_native_files_allowed(self):
+        for name in ("Flasher", "Session", "Icon", "Disk"):
+            check_public_path("tools/mac/" + name + ".swift")
+        for name in ("tools/mac/Unexpected.swift", "tools/mac/anything.app/Contents/MacOS/private.swift"):
+            with self.assertRaises(SystemExit):
+                check_public_path(name)
+
+    def test_window_does_not_display_raw_error_details(self):
+        events = io.StringIO()
+        window = flasher.AppChannel(io.StringIO(), events)
+        with patch.object(flasher, "window", window):
+            for stage in ("check", "package", "scan", "connect"):
+                flasher.status(stage)
+                flasher.failure(ValueError("verification failed at a private path"))
+        self.assertNotIn("private path", events.getvalue())
+        self.assertEqual([json.loads(s)["stage"] for s in events.getvalue().splitlines()].count("error"), 4)
+
     @patch.object(flasher, "WINDOWS", True)
     def test_windows_port_and_confirmation(self):
         device = report(("com27", BRIDGE))
@@ -155,7 +202,7 @@ class WindowsDownloads(unittest.TestCase):
         user32.MessageBoxW.side_effect = [0, 7, 6]
         with patch("ctypes.WinDLL", return_value=user32, create=True):
             for expected in (False, False, True):
-                self.assertIs(flasher.confirm("Check the display.", "Install"), expected)
+                self.assertIs(flasher.confirm("Check the display.", "Install", "review"), expected)
         _, message, _, flags = user32.MessageBoxW.call_args.args
         self.assertIn("Install?", message)
         self.assertEqual(flags & 0x10F, 0x104)
@@ -180,7 +227,9 @@ class WindowsDownloads(unittest.TestCase):
 
     def test_reviewed_script_and_pins(self):
         check_public_path("tools/flash_windows.cmd")
-        for name in ("run.cmd", "tools/extra.cmd", "tools/driver.ps1", "tools/setup.exe"):
+        for name in ("tools/windows/Flasher.cs", "tools/windows/Setup.wxs", "tools/windows/build.cmd"):
+            check_public_path(name)
+        for name in ("tools/windows/Extra.cs", "tools/windows/Extra.wxs", "run.cmd", "tools/extra.cmd", "tools/driver.ps1", "tools/setup.exe"):
             with self.assertRaises(SystemExit):
                 check_public_path(name)
         script = (flasher.ROOT / "tools/flash_windows.cmd").read_text()

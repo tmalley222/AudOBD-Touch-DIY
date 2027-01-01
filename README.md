@@ -4,12 +4,14 @@ Live boost, RPM and temperatures on a 2.8-inch touchscreen for the **supercharge
 
 ## Download AudOBD Flasher
 
-| Download | Open after extracting the ZIP |
+| Download | Install |
 | --- | --- |
-| **[↓ Windows 11 · x64](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Windows-x64.zip)** | `AudOBD-Flasher.cmd` |
-| **[↓ macOS 14+ · Intel or Apple silicon](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Mac.zip)** | `AudOBD-Flasher.command` |
+| **[Windows 11 · x64](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-0.2.0/AudOBD-Flasher-Windows-x64.msi)** | Open the installer, choose **Install** and open AudOBD Flasher from Start. |
+| **[Mac · macOS 14 or later](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-0.2.0/AudOBD-Flasher-Mac.dmg)** | Open the disk image, drag **AudOBD Flasher** to **Applications**, then open it there. |
 
-[Installation guide](docs/build.md) · [Verify your download](docs/release.md) · [Parts and cost](docs/parts.md) · [Pair your OBDLink CX](docs/connect.md)
+The Mac app supports Intel and Apple silicon. Windows requires an Intel or AMD 64-bit PC. These builds have no verified publisher signature. macOS may block the app because it hasn’t been notarized. [Check your download](docs/release.md) if your computer warns you.
+
+[Illustrated setup guide](https://audobd.pages.dev/setup#install) · [Installation details](docs/build.md) · [Parts and cost](docs/parts.md) · [Pair your OBDLink CX](docs/connect.md)
 
 | Live gauges | Layout editor | 15-second Rewind |
 | :---: | :---: | :---: |
@@ -21,10 +23,9 @@ Live boost, RPM and temperatures on a 2.8-inch touchscreen for the **supercharge
 
 You'll need a spare **ELEGOO E32R28T** with 4 MB of flash, a USB-C **data** cable and an internet connection for the first build.
 
-1. **Leave the display unplugged.** On Windows, right-click the ZIP and choose **Extract All**. On Mac, unzip it in Finder. Open the extracted folder and double-click the launcher listed above.
-2. **Wait for Build complete.** Flasher downloads its tools and builds the firmware locally. To stop here, choose **No** on Windows or **Cancel** on Mac.
-3. **Connect the display when prompted.** Close other serial tools. Confirm **Find display** and check the board marking, port and firmware version.
-4. **Flasher makes no backup.** If you’re ready to replace the software on that board, choose **Yes** at the installation prompt on Windows or **Install** on Mac. Keep USB connected and your computer awake until **Upload complete**.
+1. **Leave the display unplugged.** Open AudOBD Flasher and click **Start setup**. The app downloads the tools it needs and builds the software on your computer.
+2. **Wait for Connect your display.** Plug in your spare display and click **Find display**. You can still cancel without changing the board.
+3. **Check the model, port and version.** Installation replaces the software on the board **without a backup**. Only tick the box and click **Install** if you’re ready to replace it. Keep the cable connected until **Upload complete**.
 
 After restart, [check the touchscreen](docs/assembly.md) before mounting it. If the install stops, follow the [USB recovery guide](docs/recovery.md).
 

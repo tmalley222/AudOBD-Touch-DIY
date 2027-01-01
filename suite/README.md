@@ -1,6 +1,6 @@
 # AudOBD Suite
 
-[Build the Mac app and try the two example drives](../docs/suite.md). This source build supports offline review and simulations only.
+[Build the Mac app and try the two example drives](../docs/suite.md). Suite handles offline review and simulations. For USB installation, use [AudOBD Flasher](../docs/build.md).
 
 - [engine/src/suite](engine/src/suite) reads recordings, manages local copies, runs a virtual gauge and handles the desktop protocol.
 - [macOS](macOS) contains the SwiftUI desktop app and tests. [scripts/examples.py](scripts/examples.py) creates the two synthetic inputs required by Cargo.

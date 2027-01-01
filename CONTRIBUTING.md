@@ -18,6 +18,7 @@ Only submit work you have the right to share. By submitting a patch, you offer y
 | Touch sketch, board pins and vehicle polling | [Sketch](firmware/audobd/audobd.ino), [hardware](firmware/audobd/hardware.h), [OBD](firmware/audobd/obd.cpp) |
 | Touchscreen and CX setup | [Interface](firmware/audobd/touch_ui.cpp), [adapter picker](firmware/audobd/touch_adapter.inc), [host tests](tests/native) |
 | Channel definitions and generated files | [Signal inputs](signals), [generator](tools/gen.py), [settings contract](tools/settings_contract.py) |
+| Mac USB installation | [Flasher launcher](tools/flash_mac.sh), [USB setup](tools/flasher.py), [Flasher tests](tests/test_flasher.py) |
 | Desktop and offline analysis | [Suite](suite/README.md), [Rust engine](suite/engine/src), [Mac UI](suite/macOS/Sources/Flasher) |
 | Separate card prototype | [Bench guide](experiments/card/README.md) |
 
@@ -57,7 +58,7 @@ python3 tools/check.py --index
 
 The index check reads every staged file, checks for common private values and expects staged files to match the working copy. The history check scans file contents across all local branches and tags in a full clone. Review commit messages, author details and screenshots separately. Never attach whole logs or report private information in a pull request.
 
-Keep this release focused on the tested A6. Use simulated data for changes to vehicle requests. Leave the companion service disabled in standalone builds and run Mac installer tests on virtual hardware only.
+Keep this release focused on the tested A6. Use simulated data for changes to vehicle requests. Leave the companion service disabled in standalone builds. Run `python3 -m unittest tests.test_flasher` to test Flasher with simulated USB ports. Use the virtual gauge for AudOBD Suite tests.
 
 ## What reviewers check
 

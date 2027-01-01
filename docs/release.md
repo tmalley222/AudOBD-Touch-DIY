@@ -1,8 +1,8 @@
-# Checking a source download
+# Verify a download
 
-Use a Mac with the [build prerequisites](build.md). You can check the software without attaching a display or connecting to a car.
+For USB installation, [get AudOBD Flasher for Mac](build.md). You can verify the download before connecting a display.
 
-## Verify a download
+## Compare the checksum
 
 If your download includes a checksum file, keep both files in the same folder. Open Terminal in that folder and run the verification command before unpacking.
 
@@ -10,9 +10,11 @@ If your download includes a checksum file, keep both files in the same folder. O
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Look for `AudOBD-Touch-source.zip: OK`. If the checksum differs, stop and obtain a fresh copy from the original source. Compare against a checksum you trust.
+For the Mac installer, look for `AudOBD-Touch-Mac.zip: OK`. A developer archive may be named `AudOBD-Touch-source.zip`. If the checksum differs, stop and obtain a fresh copy from the original source. Compare against a checksum you trust.
 
-Extract the ZIP and open the folder that contains `README.md`. Run the source checks.
+## Check the project files
+
+For development, extract the ZIP and open the folder that contains `README.md`. With [Python 3.11 or newer](build.md), run the source checks.
 
 ```sh
 python3 tools/check.py

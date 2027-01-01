@@ -1,0 +1,42 @@
+# Windows x64. SHA-256 from Arduino CLI release checksums and the Arduino
+# and Espressif board indexes. Destinations are relative to the private cache.
+
+["bin"]
+win64 = ["https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Windows_64bit.zip",
+    "af2575009a30a0e7963985322857c8ec2439f8ed026c06f293219ee314f99d87"]
+
+["data/packages/builtin/tools/ctags/5.8-arduino12"]
+win64 = ["https://downloads.arduino.cc/tools/ctags/ctags-5.8-arduino12-windows_amd64.tar.gz",
+    "c0ea4b3d5ed57ef91762ee0b80dc2e77add2e6161db9a219c35386660e4c2934"]
+
+["data/packages/builtin/tools/serial-discovery/1.5.2"]
+win64 = ["https://downloads.arduino.cc/discovery/serial-discovery/serial-discovery_v1.5.2_Windows_64bit.zip",
+    "53173e898c3bb1b548e1dd6fae663771c9d0b68c91eee9ea8b75f395048c0511"]
+
+["data/packages/builtin/tools/mdns-discovery/1.1.0"]
+win64 = ["https://downloads.arduino.cc/discovery/mdns-discovery/mdns-discovery_v1.1.0_Windows_64bit.zip",
+    "20a96d21dbc711710a23bc36ec86f906df172f66b0f8d23d9e4f72ebea44a24d"]
+
+["data/packages/builtin/tools/dfu-discovery/0.1.2"]
+win64 = ["https://downloads.arduino.cc/discovery/dfu-discovery/dfu-discovery_v0.1.2_Windows_64bit.zip",
+    "5ef334c4d566b0033c229c28b2b401bc98bad70d5c25e3027c038aa3cde0d10f"]
+
+["data/packages/builtin/tools/serial-monitor/0.15.0"]
+win64 = ["https://downloads.arduino.cc/monitor/serial-monitor/serial-monitor_v0.15.0_Windows_64bit.zip",
+    "005202ade1bcc5fd4b3c721a4b865f8608eef4d58518a82d43c67abfc52cdf4f"]
+
+["data/packages/esp32/hardware/esp32/3.3.11"]
+win64 = ["https://github.com/espressif/arduino-esp32/releases/download/3.3.11/esp32-core-3.3.11.zip",
+    "a18203f2429f5551ec929b80e8129e439df7a3a009b536b305f00b4a1f1bbb62"]
+
+["data/packages/esp32/tools/esp32-libs/3.3.11"]
+win64 = ["https://github.com/espressif/arduino-esp32/releases/download/3.3.11/esp32-libs-3.3.11.zip",
+    "f7d70b98d83482ef9065f13e9dbe21f8c1292f0dc6e6ee9f1970b3b2e5ea894f"]
+
+["data/packages/esp32/tools/esptool_py/5.3.1"]
+win64 = ["https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-windows-amd64.zip",
+    "2b4a73c45db27426685896f64ce3e557f63a64f43cc100cb65c0cc3486af96d3"]
+
+["data/packages/esp32/tools/esp-x32/2601"]
+win64 = ["https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+    "82cbe0353c2e7c96acc8755c854aaa2d93d346c6a378fc692e60b3912c560108"]

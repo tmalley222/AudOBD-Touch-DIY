@@ -2,33 +2,52 @@
 
 [Start here](../README.md) · [1 Parts](parts.md) → **2 Install** → [3 Assembly](assembly.md) → [4 Connect](connect.md)
 
-## [Download AudOBD Flasher for Mac](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-mac-2027-01-01/AudOBD-Touch-Mac.zip)
+## Download AudOBD Flasher
 
-Use macOS 14 or later on Intel or Apple silicon. You need internet for the first run, a USB data cable and a **spare 4 MB ELEGOO E32R28T**. Leave the display unplugged. Flasher installs its own tools.
+| Download | Open after extracting the ZIP |
+| --- | --- |
+| **[↓ Windows 11 · x64](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Windows-x64.zip)** | `AudOBD-Flasher.cmd` |
+| **[↓ macOS 14+ · Intel or Apple silicon](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/download/flasher-2027-01-01/AudOBD-Touch-Mac.zip)** | `AudOBD-Flasher.command` |
 
-1. Unzip **AudOBD-Touch-Mac.zip** in Finder. Keep the folder together and double-click **AudOBD-Flasher.command**. Terminal opens to show progress.
-2. Wait for **Build complete**. First launch downloads about 550 MB and can take several minutes. Flasher installs Python, Arduino CLI and the ESP32 tools for your account, checks the project and compiles the display software. Choose **Cancel** at the prompt to stop here.
-3. Read [recovery](recovery.md). A USB install replaces the program, bootloader and partition metadata **without a backup**. Hardware installation and recovery still need testing. Keep boards with valuable software or unknown security settings disconnected.
-4. Check the board marking, close serial tools and disconnect other USB serial adapters. When asked, plug in your spare E32R28T and choose **Find display**. Flasher looks for one new CH340 port. That identifies the USB adapter only. Cancel if you are unsure which display is connected.
-5. Review the port and firmware version. Only choose **Install** if you are ready to replace the software. Keep USB connected and the Mac awake until **Upload complete**. Wait for the display to restart. [Check touch and Simulation](assembly.md) before attaching the case. For an interruption, follow [recovery](recovery.md).
+### Open Flasher
 
-### Using the GitHub ZIP or a clone
+**Leave the display unplugged.** Use a spare **4 MB ELEGOO E32R28T** and a USB data cable. You need an internet connection for the first build.
 
-GitHub’s **Code → Download ZIP** includes the same launcher under `tools/`. Extract the ZIP. Open Terminal, type `cd ` with a space, drag the extracted folder into Terminal and press Return. Run one of these commands.
+- **Windows 11 on Intel or AMD** — Right-click the ZIP, choose **Extract All** and open the extracted folder. Double-click **AudOBD-Flasher.cmd**. Keep the command window open. You can use a standard Windows account.
+- **Mac** — Double-click the ZIP in Finder, open the extracted folder and double-click **AudOBD-Flasher.command**. Terminal opens to show progress.
+
+The first launch downloads about 600 MB of tools and can take several minutes. Flasher checks the project and builds the firmware on your computer. **Build complete** means the software is ready. The display is unchanged. Choose **No** on Windows or **Cancel** on Mac to stop here.
+
+### Install over USB
+
+1. Read [recovery](recovery.md). Installation replaces the program, bootloader and partition metadata **without a backup**. Physical installation and recovery still need testing. Keep boards with valuable software or unknown security settings disconnected.
+2. Check the board marking, close serial tools and unplug other USB serial adapters. When Flasher asks, connect the spare display directly to your computer. Choose **Yes** at **Find display?** on Windows or **Find display** on Mac.
+3. Flasher looks for one new CH340 serial port. That identifies the USB adapter only. Check the board, port and firmware version. Stop if any detail is wrong.
+4. Only when you are ready to overwrite that display, choose **Yes** at **Install?** on Windows or **Install** on Mac. Keep USB connected and your computer awake until **Upload complete**. Wait for restart, then [check touch and Simulation](assembly.md).
+
+### Build without a display
+
+Open a terminal in the extracted folder containing `README.md`. These commands also work in a clone or GitHub’s **Code → Download ZIP**. Omit `--build-only` to start guided setup.
+
+**Windows PowerShell**
+
+```powershell
+.\tools\flash_windows.cmd --build-only
+```
+
+**Mac Terminal**
 
 ```sh
-# Guided setup
-bash tools/flash_mac.sh
-
-# Or compile only, with no USB discovery or upload
 bash tools/flash_mac.sh --build-only
 ```
 
 ### What gets installed
 
-Flasher checks SHA-256 before unpacking each download. The [launcher](../tools/flash_mac.sh) pins a private copy of [Python 3.12](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215). The [tool list](../tools/flasher.toml) pins Arduino CLI 1.6.1, its built-in tools and the classic ESP32 components of core 3.3.11. Other Arduino projects keep their existing settings. The cache is in `~/Library/Caches/AudOBDFlasher`. Removing that folder with Flasher closed makes the next launch download the tools again. Build output stays in `build/touch/` inside your extracted project.
+The [Windows](../tools/flash_windows.cmd) and [Mac](../tools/flash_mac.sh) launchers download a private copy of [Python 3.12](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215). The [Windows tool list](../tools/flasher_windows.toml) and [Mac tool list](../tools/flasher.toml) pin Arduino CLI 1.6.1, its built-in tools and the classic ESP32 components of core 3.3.11. Flasher checks SHA-256 before unpacking each download. Other Arduino projects keep their settings.
 
-If a download stops, reopen Flasher. It reuses completed packages. If macOS blocks a file, leave security protections on and check the download source. See [troubleshooting](troubleshooting.md).
+Build output stays in `build/touch/` inside the extracted project. Flasher caches tools in `%LOCALAPPDATA%\AudOBD` on Windows and `~/Library/Caches/AudOBDFlasher` on Mac. To reset the tools, close Flasher and remove only its cached tool folders. Keep any backups.
+
+If a download stops, reopen Flasher to reuse completed packages. If your computer blocks a file, leave security protections on and [verify the download](release.md). See [troubleshooting](troubleshooting.md).
 
 ## Manual setup for developers
 

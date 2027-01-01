@@ -1,16 +1,24 @@
 # Verify a download
 
-For USB installation, [get AudOBD Flasher for Mac](build.md). You can verify the download before connecting a display.
+For USB installation, [get AudOBD Flasher for Windows and Mac](build.md). You can verify the download before connecting a display.
 
 ## Compare the checksum
 
-If your download includes a checksum file, keep both files in the same folder. Open Terminal in that folder and run the verification command before unpacking.
+Download **SHA256SUMS.txt** from the [same release](https://github.com/tmalley222/AudOBD-Touch-DIY/releases/tag/flasher-2027-01-01) as the ZIP. In the folder containing your download, run the command for your system.
 
-```sh
-shasum -a 256 -c SHA256SUMS.txt
+**Windows PowerShell**
+
+```powershell
+Get-FileHash .\AudOBD-Touch-Windows-x64.zip -Algorithm SHA256
 ```
 
-For the Mac installer, look for `AudOBD-Touch-Mac.zip: OK`. A developer archive may be named `AudOBD-Touch-source.zip`. If the checksum differs, stop and obtain a fresh copy from the original source. Compare against a checksum you trust.
+**Mac Terminal**
+
+```sh
+shasum -a 256 AudOBD-Touch-Mac.zip
+```
+
+Compare all 64 digits with the line for your ZIP. Uppercase and lowercase letters are equivalent. If anything differs, stop and get a fresh copy from the original source.
 
 ## Check the project files
 
@@ -37,6 +45,13 @@ Stop on unexpected changes or a failed check. The packaging command verifies a f
 
 Extract the finished archive into a separate directory. Repeat the [firmware build](build.md) and compare the embedded source fingerprint and application size. Use the [bench checklist](assembly.md) and [pairing guide](connect.md) for hardware checks.
 
-## Package the Mac download
+## Package the downloads
 
-Run `python3 tools/check.py --history --mac-zip ../AudOBD-Touch-Mac.zip` from the checked source. This adds an executable copy of `tools/flash_mac.sh` named `AudOBD-Flasher.command` in the top folder. The ZIP contains no compiled firmware or downloaded tools. Extract it with Finder and run `bash AudOBD-Flasher.command --build-only` from the extracted folder. Verify the checks and image size before updating the download and checksum on the site.
+From the same reviewed commit, run one command per platform.
+
+```sh
+python3 tools/check.py --history --windows-zip ../AudOBD-Touch-Windows-x64.zip
+python3 tools/check.py --history --mac-zip ../AudOBD-Touch-Mac.zip
+```
+
+Each ZIP adds its own top-level launcher from the reviewed script in `tools/`. The Windows copy uses CRLF line endings. Both ZIPs exclude compiled firmware and downloaded tools. Extract each archive on its target operating system. Run `.\AudOBD-Flasher.cmd --build-only` in Windows PowerShell or `bash AudOBD-Flasher.command --build-only` on Mac. Verify the checks and image size before publishing the files and checksums.

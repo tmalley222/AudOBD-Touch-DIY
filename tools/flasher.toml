@@ -1,0 +1,59 @@
+# Only the classic ESP32 and required Arduino CLI built-ins. SHA-256 values from
+# Arduino and Espressif package indexes and the Arduino CLI release checksums.
+# Each destination is relative to the private tool cache.
+
+["bin"]
+x86_64 = ["https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_macOS_64bit.tar.gz",
+    "b8573ef13a7bac853028d70dcb286df98ca925f5f747c03f3f3adebf012c8271"]
+arm64 = ["https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_macOS_ARM64.tar.gz",
+    "cd697d98d9ae4453e20d3858cb10526180a6cf1d56bf410894ffaee74a8e1c72"]
+
+["data/packages/builtin/tools/ctags/5.8-arduino12"]
+x86_64 = ["https://downloads.arduino.cc/tools/ctags/ctags-5.8-arduino12-darwin_amd64.tar.gz",
+    "154b95523cf165d9f1e77df9b58d7b156a4f7ab22c9aecb999cdc00e570d4fb8"]
+arm64 = ["https://downloads.arduino.cc/tools/ctags/ctags-5.8-arduino12-darwin_arm64.tar.gz",
+    "bd6c405d7aff6e9af936563869558b701dfc140385551ad88ac21d8640248145"]
+
+["data/packages/builtin/tools/serial-discovery/1.5.2"]
+x86_64 = ["https://downloads.arduino.cc/discovery/serial-discovery/serial-discovery_v1.5.2_macOS_64bit.tar.gz",
+    "6950b82bdaf27ef43f65fc6a5039693807f49a5777deecfd434b66d8d57bef97"]
+arm64 = ["https://downloads.arduino.cc/discovery/serial-discovery/serial-discovery_v1.5.2_macOS_ARM64.tar.gz",
+    "ab85fcd0f14207d97e9095831ce2ddc45718952b125a617695dd190a6a94272f"]
+
+["data/packages/builtin/tools/mdns-discovery/1.1.0"]
+x86_64 = ["https://downloads.arduino.cc/discovery/mdns-discovery/mdns-discovery_v1.1.0_macOS_64bit.tar.gz",
+    "6815f6d1fdee1472d2a5cbc52692ee899fcc6a5b340fb07005de390c9578ad20"]
+arm64 = ["https://downloads.arduino.cc/discovery/mdns-discovery/mdns-discovery_v1.1.0_macOS_ARM64.tar.gz",
+    "f6a221b01024f15de3370a6f3a7efe75f3ac745aef4d8cbb623ddbd57b13526c"]
+
+["data/packages/builtin/tools/dfu-discovery/0.1.2"]
+x86_64 = ["https://downloads.arduino.cc/discovery/dfu-discovery/dfu-discovery_v0.1.2_macOS_64bit.tar.gz",
+    "7f22774d925a014d51b6e997e25dc78a721db91b67225263fbcb3de265209f25"]
+arm64 = ["https://downloads.arduino.cc/discovery/dfu-discovery/dfu-discovery_v0.1.2_macOS_ARM64.tar.gz",
+    "50e04bf5d5aa2257a8029f9f4b52893e90272cd747c1059277708cb5eb0e5524"]
+
+["data/packages/builtin/tools/serial-monitor/0.15.0"]
+x86_64 = ["https://downloads.arduino.cc/monitor/serial-monitor/serial-monitor_v0.15.0_macOS_64bit.tar.gz",
+    "862d642d5a7de4528b588b2aff7f958477e9a39161a80d30f7241356838f988c"]
+arm64 = ["https://downloads.arduino.cc/monitor/serial-monitor/serial-monitor_v0.15.0_macOS_ARM64.tar.gz",
+    "2b9c5e93f36b07d3a89f7f9a62fa5fe95242042733f39f72eb29b46eea2a4a53"]
+
+["data/packages/esp32/hardware/esp32/3.3.11"]
+both = ["https://github.com/espressif/arduino-esp32/releases/download/3.3.11/esp32-core-3.3.11.zip",
+    "a18203f2429f5551ec929b80e8129e439df7a3a009b536b305f00b4a1f1bbb62"]
+
+["data/packages/esp32/tools/esp32-libs/3.3.11"]
+both = ["https://github.com/espressif/arduino-esp32/releases/download/3.3.11/esp32-libs-3.3.11.zip",
+    "f7d70b98d83482ef9065f13e9dbe21f8c1292f0dc6e6ee9f1970b3b2e5ea894f"]
+
+["data/packages/esp32/tools/esptool_py/5.3.1"]
+x86_64 = ["https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-macos-amd64.tar.gz",
+    "f8ec4fcaf7d79845a0e8ad60b24be9f584d8fe03f341b5ad4ec0df0ec855e670"]
+arm64 = ["https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-macos-arm64.tar.gz",
+    "f63f7203d88cfe4c17aea34d6cf82769458ce204e49a05816c6384c2d299e6ca"]
+
+["data/packages/esp32/tools/esp-x32/2601"]
+x86_64 = ["https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-apple-darwin.tar.gz",
+    "fc72efcb10f7b1ada2d1437d70968694ad06556e597a199339af1df0413aea7d"]
+arm64 = ["https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-aarch64-apple-darwin.tar.gz",
+    "763755178c15299f8d6f3c88b121f9f43d06be499f11be4a5de51bf3e75b3022"]

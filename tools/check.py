@@ -228,6 +228,8 @@ def check_index():
         require(not re.search(r"[\x00-\x1f\\:]|(?:^|/)\.env(?:\.|$)|(?:\.csv|\.txt)$", name, re.I)
                 or name in {"firmware/audobd/partitions_touch.csv", "third-party/Sofia-Sans-OFL.txt"},
                 f"Review data file or unusual name {name}")
+        if name == "tools/flash_mac.sh":
+            require(mode == b"100755", "Keep the Mac flasher executable in the download")
         modes.append(int(mode, 8))
         paths.append(name)
         ids.append(oid)
@@ -246,7 +248,7 @@ def check_index():
     return snapshot
 
 
-def package_source(snapshot, destination):
+def package_source(snapshot, destination, *, mac=False):
     """Check an exact copy without Git, then write only the reviewed source bytes."""
     require(destination.suffix == ".zip" and not destination.exists(), "Choose a new .zip file")
     require(not destination.resolve().is_relative_to(ROOT), "Keep the ZIP outside the checkout")
@@ -259,6 +261,12 @@ def package_source(snapshot, destination):
             path.write_bytes(data)
             path.chmod(mode & 0o777)
         subprocess.run([sys.executable, "-B", "tools/check.py"], cwd=root, check=True)
+    if mac:
+        # Finder launches .command files. Only duplicate the reviewed executable
+        # script after checking the entire source tree. No prebuilt firmware.
+        launcher = snapshot["tools/flash_mac.sh"]
+        require(launcher[0] == 0o100755, "Mac launcher must be executable")
+        snapshot = {**snapshot, "AudOBD-Flasher.command": launcher}
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:
         for name, (mode, data) in sorted(snapshot.items()):
@@ -279,13 +287,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", action="store_true", help="Check all reachable file versions in a full local clone")
     parser.add_argument("--index", action="store_true", help="Also check every indexed Git blob")
-    parser.add_argument("--source-zip", type=Path, help="Check and package only indexed source files")
+    archives = parser.add_mutually_exclusive_group()
+    archives.add_argument("--mac-zip", type=Path, help="Package checked source with a Finder launcher")
+    archives.add_argument("--source-zip", type=Path, help="Check and package only indexed source files")
     args = parser.parse_args()
     if args.history:
         check_history()
     check_sources()
     check_docs()
-    if args.index or args.source_zip:
+    output = args.source_zip or args.mac_zip
+    if args.index or output:
         snapshot = check_index()
-        if args.source_zip:
-            package_source(snapshot, args.source_zip)
+        if output:
+            package_source(snapshot, output, mac=bool(args.mac_zip))

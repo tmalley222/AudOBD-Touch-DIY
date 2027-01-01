@@ -2,7 +2,7 @@
 
 [Start here](../README.md) · [Rewind and replay](recording.md) · [USB updates](recovery.md)
 
-Explore two sample drives without connecting a car or a display. AudOBD Suite runs the charts, CSV export and a virtual gauge on your Mac. Its installer is a simulation. To install firmware on a physical display, use [Arduino CLI over USB](build.md).
+Explore two sample drives without connecting a car or a display. AudOBD Suite runs the charts, CSV export and a virtual gauge on your Mac. Its installer is a simulation. To install firmware on a physical display, use the separate [DIY Flasher over USB](build.md).
 
 ## Build the desktop demo
 

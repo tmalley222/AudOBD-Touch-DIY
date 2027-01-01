@@ -2,11 +2,39 @@
 
 [Start here](../README.md) · [1 Parts](parts.md) → **2 Build** → [3 Assembly](assembly.md) → [4 Connect](connect.md)
 
-Build the software on a Mac first. Steps 1–3 work without a display. **Stop after step 3 if you just want to check the build.** To explore without compiling firmware, [try the Mac demo](suite.md).
+## Use AudOBD Flasher on a Mac
 
-This is a source build. Use Arduino CLI to install it over USB. Use a spare board for the first installation. The build checks validate the firmware image. Boot and recovery on a physical board remain unverified.
+Use macOS 14 or later on Intel or Apple silicon. You need internet for the first run, a USB data cable and a **spare 4 MB ELEGOO E32R28T**. Leave the display unplugged. Flasher installs its own tools.
 
-## 1. Get a clean working copy
+1. Get the [Mac ZIP from the setup guide](https://audobd.pages.dev/setup#install). Unzip it in Finder. Keep the folder together and double-click **AudOBD-Flasher.command**. Terminal opens to show progress.
+2. Wait for **Build complete**. First launch downloads about 550 MB and can take several minutes. Flasher installs Python, Arduino CLI and the ESP32 tools for your account, checks the project and compiles the display software. Choose **Cancel** at the prompt to stop here.
+3. Read [recovery](recovery.md). A USB install replaces the program, bootloader and partition metadata **without a backup**. Hardware installation and recovery still need testing. Keep boards with valuable software or unknown security settings disconnected.
+4. Check the board marking, close serial tools and disconnect other USB serial adapters. When asked, plug in your spare E32R28T and choose **Find display**. Flasher looks for one new CH340 port. That identifies the USB adapter only. Cancel if you are unsure which display is connected.
+5. Review the port and firmware version. Only choose **Install** if you are ready to replace the software. Keep USB connected and the Mac awake until **Upload complete**. Wait for the display to restart. [Check touch and Simulation](assembly.md) before attaching the case. For an interruption, follow [recovery](recovery.md).
+
+### Using the GitHub ZIP or a clone
+
+GitHub’s **Code → Download ZIP** includes the same launcher under `tools/`. Extract the ZIP. Open Terminal, type `cd ` with a space, drag the extracted folder into Terminal and press Return. Run one of these commands.
+
+```sh
+# Guided setup
+bash tools/flash_mac.sh
+
+# Or compile only, with no USB discovery or upload
+bash tools/flash_mac.sh --build-only
+```
+
+### What gets installed
+
+Flasher checks SHA-256 before unpacking each download. The [launcher](../tools/flash_mac.sh) pins a private copy of [Python 3.12](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215). The [tool list](../tools/flasher.toml) pins Arduino CLI 1.6.1, its built-in tools and the classic ESP32 components of core 3.3.11. Other Arduino projects keep their existing settings. The cache is in `~/Library/Caches/AudOBDFlasher`. Removing that folder with Flasher closed makes the next launch download the tools again. Build output stays in `build/touch/` inside your extracted project.
+
+If a download stops, reopen Flasher. It reuses completed packages. If macOS blocks a file, leave security protections on and check the download source. See [troubleshooting](troubleshooting.md).
+
+## Manual setup for developers
+
+Use these steps only if you prefer your own tools. Steps 1–3 work without a display. To explore without compiling firmware, [try the Mac demo](suite.md).
+
+### 1. Get a clean working copy
 
 Use a Mac with a terminal, Git, Xcode Command Line Tools, Python 3.11 or newer and Arduino CLI. Open Terminal. If you downloaded a ZIP, unzip it first. Change into the folder containing `README.md` and `release.toml`. One way to set the directory is to type `cd ` with a space, drag the folder into Terminal, then press Return. Run one block at a time. Stop on an error.
 
@@ -21,7 +49,7 @@ arduino-cli version
 
 If a command is missing, install [Command Line Tools](https://developer.apple.com/xcode/resources/), [Python for macOS](https://www.python.org/downloads/macos/) or [Arduino CLI](https://docs.arduino.cc/arduino-cli/installation/). If `python3` is older and `python3.12` is installed, use `python3.12` for every Python command and `export PYTHON_BIN=python3.12` for the build script. No Python packages are required for the basic checks.
 
-## 2. Install the matching board support
+### 2. Install the matching board support
 
 Install these versions once in an Arduino CLI environment. A different ESP32 core can change Bluetooth behavior. If another project needs different versions, use a separate Arduino CLI configuration. The script accepts `ARDUINO_CONFIG_FILE`.
 
@@ -34,7 +62,7 @@ arduino-cli core list
 
 Look for `esp32:esp32` version `3.3.11`. The board index comes from [Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html). The project uses the ESP32 core’s BLE stack. Do not add another BLE library.
 
-## 3. Check and compile without a display
+### 3. Check and compile without a display
 
 ```sh
 python3 tools/check.py
@@ -45,7 +73,7 @@ The script selects **ESP32 Dev Module**, `AUDOBD_TOUCH=1`, `AUDOBD_MONITOR=1` an
 
 Do not flash a sketch built with default Arduino IDE settings. Shared files also contain hardware branches for other gauges. A default partition table or different pin map can prevent booting.
 
-## 4. Optional USB install on a spare board
+### 4. Optional USB install on a spare board
 
 Read [recovery](recovery.md) first. Keep the display on the bench and identify the port before proceeding.
 

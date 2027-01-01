@@ -13,7 +13,7 @@
 
 ## USB update
 
-Use the [verified-port procedure](build.md) with only the display on the bench. Keep computer power stable and close other tools using the port. A USB write can replace the boot selector and partition table. Do not rely on preserving settings or automatic rollback. After a clean reboot, repeat [the simulation check](assembly.md) and [stationary connection check](connect.md).
+Use the [guided flasher or manual port checks](build.md) with only the spare display on the bench. Keep computer power stable and close other tools using the port. A USB write can replace the boot selector and partition table. Do not rely on preserving settings or automatic rollback. After a clean reboot, repeat [the simulation check](assembly.md) and [stationary connection check](connect.md).
 
 ## If the transfer is interrupted
 

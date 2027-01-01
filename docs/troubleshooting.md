@@ -6,8 +6,10 @@ Work while parked. The USB cable powers the display. Bluetooth links the display
 
 | Symptom | Check first | Then try |
 | --- | --- | --- |
+| Flasher download or verification stopped | Check internet access and available disk space. Open the launcher again. | For a damaged cache, close Flasher and remove only `~/Library/Caches/AudOBDFlasher`. Retry with a fresh download. Stop on repeated checksum failures. |
+| Flasher starts but cannot build | Keep all files in the same extracted folder. Check the first error in Terminal. | Try a fresh copy in Downloads. Keep your Arduino settings unchanged. |
 | Blank display | Is the board marked **ELEGOO E32R28T**? | Use a known USB supply and data lead. Remove the case on the bench and inspect the connector. Recheck the Touch build and partition table. |
-| Display lights but the computer sees no port | Compare `arduino-cli board list` before and after connecting. | Change the cable, bypass hubs, close serial tools. Identify the board's USB bridge before installing any manufacturer driver. |
+| Display lights but the computer sees no port | Unplug other USB serial devices. Connect the display only at **Find display**. | Change the cable, bypass hubs, close serial tools. Identify the board's USB bridge before installing any manufacturer driver. |
 | Wrong colors, white screen or no touch | Verify the board and that the build used both Touch and Monitor flags. | Stop on a mismatched revision. A similar pinout is insufficient. |
 | A tap only brings back tabs | Full-screen mode hides controls. | Tap once to reveal controls, then tap the item. For missed taps use **More → Settings → Tools → Test touch**, then **Align touch** if needed. |
 | **No OBDLink CX found** | Turn off simulation. Close the OBDLink app, other gauge apps and diagnostic tools. | Replug your CX, turn the ignition on and scan again from **Car adapter**. A CX that advertises without a recognizable name may be hidden. |

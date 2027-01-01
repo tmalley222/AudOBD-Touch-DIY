@@ -34,3 +34,7 @@ python3 tools/check.py --source-zip ../AudOBD-Touch-source.zip
 Stop on unexpected changes or a failed check. The packaging command verifies a fresh source copy, compares each ZIP entry with the index and prints a SHA-256 checksum. Choose a new name if a ZIP already exists.
 
 Extract the finished archive into a separate directory. Repeat the [firmware build](build.md) and compare the embedded source fingerprint and application size. Use the [bench checklist](assembly.md) and [pairing guide](connect.md) for hardware checks.
+
+## Package the Mac download
+
+Run `python3 tools/check.py --history --mac-zip ../AudOBD-Touch-Mac.zip` from the checked source. This adds an executable copy of `tools/flash_mac.sh` named `AudOBD-Flasher.command` in the top folder. The ZIP contains no compiled firmware or downloaded tools. Extract it with Finder and run `bash AudOBD-Flasher.command --build-only` from the extracted folder. Verify the checks and image size before updating the download and checksum on the site.
